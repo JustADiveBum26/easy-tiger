@@ -69,6 +69,42 @@
     return row;
   }
 
+  // The gallery photos are part of the site itself (index.html), not in the database, so read
+  // them from the live page. Shown here so "On the wall" tells the whole story. Removing one
+  // is a site change, not a button.
+  function showGallery() {
+    var box = document.getElementById('gallery');
+    var count = document.getElementById('gallery-count');
+    return fetch('index.html', { cache: 'no-cache' }).then(function (res) {
+      if (!res.ok) throw new Error('index.html ' + res.status);
+      return res.text();
+    }).then(function (html) {
+      var doc = new DOMParser().parseFromString(html, 'text/html');
+      var figs = Array.prototype.slice.call(doc.querySelectorAll('.gallery-grid figure'));
+      count.textContent = '(' + figs.length + ')';
+      box.textContent = '';
+      if (!figs.length) box.appendChild(el('p', 'placeholder', 'No gallery photos yet.'));
+      figs.forEach(function (f) {
+        var pic = f.querySelector('img');
+        var src = pic.getAttribute('src');
+        var card = el('figure', 'photo admin-photo');
+        var mat = el('div', 'photo-mat');
+        var img = el('img');
+        img.src = src;
+        img.alt = pic.getAttribute('alt') || 'Gallery photo';
+        img.loading = 'lazy';
+        mat.appendChild(img);
+        card.appendChild(mat);
+        card.appendChild(el('figcaption', '', src.split('/').pop().replace(/\.jpe?g$/i, '')));
+        box.appendChild(card);
+      });
+    }).catch(function () {
+      count.textContent = '';
+      box.textContent = '';
+      box.appendChild(el('p', 'placeholder', 'Could not load the gallery list.'));
+    });
+  }
+
   var BASE_TITLE = 'Easy Tiger \u00b7 Admin';
 
   // Shows how many things are waiting, on the page and in the browser tab's title,
@@ -96,6 +132,8 @@
       if (!ok) { showSignedOut(); return; }
       signinEl.hidden = true;
       panelEl.hidden = false;
+
+      showGallery();
 
       return Promise.all([
         store.listPhotos({ approved: false }),

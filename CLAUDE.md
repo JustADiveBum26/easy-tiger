@@ -87,7 +87,7 @@ tools/                  make-menu-data.py, make-knock-hash.py, door-pictures/ (p
 CLAUDE.md               this file (see "Open decisions": it is publicly served)
 ```
 
-Always bump the `?v=NN` cache number on the CSS/JS links in `index.html` and `admin.html` when changing those files, so phones don't keep old copies (currently `?v=60` in `index.html`; `admin.html` has its own, `?v=10`).
+Always bump the `?v=NN` cache number on the CSS/JS links in `index.html` and `admin.html` when changing those files, so phones don't keep old copies (currently `?v=60` in `index.html`; `admin.html` has its own, `?v=11`).
 
 ---
 
@@ -170,7 +170,7 @@ Signature touches: gold double-line frames; photos in a thin gold frame with a d
 ### Guest book, photos, admin
 - Everything goes through `window.EasyStore`. `js/store.js` is the demo (browser-only) version; `js/store-firebase.js` replaces it when `js/firebase-config.js` has the project values (it does, so the site runs in real mode).
 - **Both guest book entries and photos need Bradley's approval.** Guests write to `guestbookPending` / `photosPending` (add-only, must send the right house password, limits: name 60, note 400, caption 80, images only, 8 MB, photo address must start with `https://res.cloudinary.com/`). Only the admin can read pending items (so the typed password is never public). Approving copies the entry, without the password, into public `guestbook` / `photos`. The house password is the Firestore document `config/house` and the admin is `config/admin`; both were created by Bradley in the Firebase console and nobody can read or write them from a web page. Guests' photos are shrunk to 1400px in the browser (also drops camera data) and uploaded to Cloudinary.
-- **Admin page:** Google sign-in, shows waiting photos and notes with Approve and Delete, posted ones with Delete, a summary line, and the waiting count in the tab title like "(3) Easy Tiger · Admin" (refreshes every 2 minutes).
+- **Admin page:** Google sign-in, shows waiting photos and notes with Approve and Delete, posted ones with Delete, a read-only "Gallery photos on the wall" list (the site's own `.gallery-grid` photos, read from index.html; changing them is a site edit), a summary line, and the waiting count in the tab title like "(3) Easy Tiger · Admin" (refreshes every 2 minutes).
 - Redeploy rules: `firebase deploy --only firestore --project easy-tiger-como`.
 - Security was tested from outside on Oct 8, 2026: pending items, `config/house` and `config/admin` cannot be read; outsiders cannot write with a wrong password or delete anything.
 - **Known limits:** a wrong-password guest's photo file still reaches Cloudinary before Firestore refuses the entry (junk can be removed in the Cloudinary Media Library); Delete on the admin page removes the entry from the site but not the file from Cloudinary.
