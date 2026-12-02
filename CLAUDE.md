@@ -87,7 +87,7 @@ tools/                  make-menu-data.py, make-knock-hash.py, door-pictures/ (p
 CLAUDE.md               this file (see "Open decisions": it is publicly served)
 ```
 
-Always bump the `?v=NN` cache number on the CSS/JS links in `index.html` and `admin.html` when changing those files, so phones don't keep old copies (currently `?v=59` in `index.html`; `admin.html` has its own, `?v=10`).
+Always bump the `?v=NN` cache number on the CSS/JS links in `index.html` and `admin.html` when changing those files, so phones don't keep old copies (currently `?v=60` in `index.html`; `admin.html` has its own, `?v=10`).
 
 ---
 
