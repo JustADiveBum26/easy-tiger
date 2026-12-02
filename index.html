@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Josefin+Sans:wght@400;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=57">
+  <link rel="stylesheet" href="css/style.css?v=58">
   <!-- Seasonal look: the Christmas edition shows itself only from Nov 18, 2026 to Jan 10, 2027 (the visitor's own date), then the normal look returns by itself.
        Test with ?theme=christmas or ?theme=classic on the address. Same dates as editions.json in the menu builder. -->
   <script>
@@ -33,10 +33,10 @@
       var t = d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
       var q = location.search, on = /[?&]theme=christmas/.test(q) || (t >= "2026-11-18" && t <= "2027-01-10" && !/[?&]theme=classic/.test(q));
       window.ET_XMAS = on;
-      if (on) { document.documentElement.className += " xmas"; document.write('<link rel="stylesheet" href="css/christmas.css?v=57">'); }
+      if (on) { document.documentElement.className += " xmas"; document.write('<link rel="stylesheet" href="css/christmas.css?v=58">'); }
     })();
   </script>
-  <script src="js/firebase-config.js?v=57"></script>
+  <script src="js/firebase-config.js?v=58"></script>
 </head>
 <body>
 
@@ -380,6 +380,9 @@
 
         <div class="gallery-grid">
           <figure class="photo">
+            <div class="photo-mat"><img src="assets/gallery/11-the-room-ready-for-christmas.jpg" alt="The room ready for Christmas, with a lit tree, a ceiling of tinsel and ornaments, the red leather sofa and copper table by the burned cedar wall, and the bottle shelves at the right." width="1600" height="1200" loading="lazy"></div>
+          </figure>
+          <figure class="photo">
             <div class="photo-mat"><img src="assets/gallery/01-christmas-in-the-room.jpg" alt="The whole room at Christmas, with a tinsel and ornament ceiling, a flocked tree, a wall of bottles and friends settled into sofas and chairs." width="1600" height="1200" loading="lazy"></div>
           </figure>
           <figure class="photo">
@@ -407,7 +410,19 @@
             <div class="photo-mat"><img src="assets/gallery/09-cedar-wall-and-the-tree.jpg" alt="Three women on the red sofa talking and laughing, with the lit tree and the framed prints on the burned cedar wall." width="1600" height="1200" loading="lazy"></div>
           </figure>
           <figure class="photo">
+            <div class="photo-mat"><img src="assets/gallery/12-low-angle-on-the-cedar-wall.jpg" alt="A low angle on the burned cedar wall and its framed prints, the gold chandelier overhead, and the red sofa with a green blanket beside a candle-lit table." width="1600" height="1200" loading="lazy"></div>
+          </figure>
+          <figure class="photo">
             <div class="photo-mat"><img src="assets/gallery/10-dogs-on-the-sofa.jpg" alt="Two guests with drinks, a dog in a sweater curled up on the red sofa and another asleep on the rug, under the Christmas ceiling." width="1600" height="1200" loading="lazy"></div>
+          </figure>
+          <figure class="photo">
+            <div class="photo-mat"><img src="assets/gallery/14-dog-on-the-leather-chair.jpg" alt="A golden doodle sitting in a brown leather chair in front of shelves of whiskey and spirits." width="1600" height="1200" loading="lazy"></div>
+          </figure>
+          <figure class="photo">
+            <div class="photo-mat"><img src="assets/gallery/13-the-ceiling-and-chandelier.jpg" alt="Looking up at the ceiling covered in tinsel, lights, ornaments and snowflakes around the gold chandelier." width="1600" height="1200" loading="lazy"></div>
+          </figure>
+          <figure class="photo">
+            <div class="photo-mat"><img src="assets/gallery/15-asleep-by-the-bottle-wall.jpg" alt="A small cream-colored dog asleep in a brown leather chair, with the bottle shelves and a dark door behind it." width="1600" height="1200" loading="lazy"></div>
           </figure>
         </div>
 
@@ -465,13 +480,13 @@
     <p>Easy Tiger <span aria-hidden="true">&middot;</span> Columbia, Missouri <span aria-hidden="true">&middot;</span> Tagline goes here</p>
   </footer>
 
-  <script src="js/menu-data.js?v=57" charset="utf-8"></script>
-  <script src="js/store.js?v=57"></script>
+  <script src="js/menu-data.js?v=58" charset="utf-8"></script>
+  <script src="js/store.js?v=58"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-  <script src="js/store-firebase.js?v=57"></script>
-  <script src="js/main.js?v=57"></script>
-  <script>if (window.ET_XMAS) document.write('<script src="js/christmas.js?v=57"><\/script>');</script>
+  <script src="js/store-firebase.js?v=58"></script>
+  <script src="js/main.js?v=58"></script>
+  <script>if (window.ET_XMAS) document.write('<script src="js/christmas.js?v=58"><\/script>');</script>
 </body>
 </html>

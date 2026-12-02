@@ -375,6 +375,7 @@ p { margin: 0 0 1rem; }
   margin-bottom: 56px;
 }
 .gallery-grid .photo { width: calc((100% - 28px) / 2); }
+.gallery-grid .photo:first-child { width: 100%; }  /* the opening shot runs full width */
 @media (max-width: 800px) {
   .wall { grid-template-columns: repeat(2, 1fr); gap: 18px; }
   .build-grid { gap: 18px; }
