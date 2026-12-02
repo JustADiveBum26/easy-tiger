@@ -376,6 +376,7 @@ p { margin: 0 0 1rem; }
 }
 .gallery-grid .photo { width: calc((100% - 28px) / 2); }
 .gallery-grid .photo:first-child { width: 100%; }  /* the opening shot runs full width */
+.gallery-grid .tall .photo-mat img { aspect-ratio: 3 / 4; }  /* tall phone shots stay uncropped, shown in pairs */
 @media (max-width: 800px) {
   .wall { grid-template-columns: repeat(2, 1fr); gap: 18px; }
   .build-grid { gap: 18px; }

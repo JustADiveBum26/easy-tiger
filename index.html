@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Josefin+Sans:wght@400;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=58">
+  <link rel="stylesheet" href="css/style.css?v=59">
   <!-- Seasonal look: the Christmas edition shows itself only from Nov 18, 2026 to Jan 10, 2027 (the visitor's own date), then the normal look returns by itself.
        Test with ?theme=christmas or ?theme=classic on the address. Same dates as editions.json in the menu builder. -->
   <script>
@@ -33,10 +33,10 @@
       var t = d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
       var q = location.search, on = /[?&]theme=christmas/.test(q) || (t >= "2026-11-18" && t <= "2027-01-10" && !/[?&]theme=classic/.test(q));
       window.ET_XMAS = on;
-      if (on) { document.documentElement.className += " xmas"; document.write('<link rel="stylesheet" href="css/christmas.css?v=58">'); }
+      if (on) { document.documentElement.className += " xmas"; document.write('<link rel="stylesheet" href="css/christmas.css?v=59">'); }
     })();
   </script>
-  <script src="js/firebase-config.js?v=58"></script>
+  <script src="js/firebase-config.js?v=59"></script>
 </head>
 <body>
 
@@ -382,6 +382,12 @@
           <figure class="photo">
             <div class="photo-mat"><img src="assets/gallery/11-the-room-ready-for-christmas.jpg" alt="The room ready for Christmas, with a lit tree, a ceiling of tinsel and ornaments, the red leather sofa and copper table by the burned cedar wall, and the bottle shelves at the right." width="1600" height="1200" loading="lazy"></div>
           </figure>
+          <figure class="photo tall">
+            <div class="photo-mat"><img src="assets/gallery/16-cranberry-rosemary-and-the-napkin.jpg" alt="A rocks glass of whiskey with ice, sugared cranberries and a sprig of rosemary, beside a black napkin stamped in gold with the Easy Tiger emblem, on the hammered copper table." width="1200" height="1600" loading="lazy"></div>
+          </figure>
+          <figure class="photo tall">
+            <div class="photo-mat"><img src="assets/gallery/17-sugared-cranberries-and-rosemary.jpg" alt="Close view of a cocktail garnished with sugared cranberries on a pick and a sprig of rosemary, in a glass etched with a mountain." width="1200" height="1600" loading="lazy"></div>
+          </figure>
           <figure class="photo">
             <div class="photo-mat"><img src="assets/gallery/01-christmas-in-the-room.jpg" alt="The whole room at Christmas, with a tinsel and ornament ceiling, a flocked tree, a wall of bottles and friends settled into sofas and chairs." width="1600" height="1200" loading="lazy"></div>
           </figure>
@@ -480,13 +486,13 @@
     <p>Easy Tiger <span aria-hidden="true">&middot;</span> Columbia, Missouri <span aria-hidden="true">&middot;</span> Tagline goes here</p>
   </footer>
 
-  <script src="js/menu-data.js?v=58" charset="utf-8"></script>
-  <script src="js/store.js?v=58"></script>
+  <script src="js/menu-data.js?v=59" charset="utf-8"></script>
+  <script src="js/store.js?v=59"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-  <script src="js/store-firebase.js?v=58"></script>
-  <script src="js/main.js?v=58"></script>
-  <script>if (window.ET_XMAS) document.write('<script src="js/christmas.js?v=58"><\/script>');</script>
+  <script src="js/store-firebase.js?v=59"></script>
+  <script src="js/main.js?v=59"></script>
+  <script>if (window.ET_XMAS) document.write('<script src="js/christmas.js?v=59"><\/script>');</script>
 </body>
 </html>
