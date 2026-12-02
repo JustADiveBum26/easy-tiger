@@ -11,3 +11,7 @@ tools/door-pictures/output/
 
 # QR codes and the printable sign stay on this computer (not on the website)
 assets/qr/
+
+# full-size photo gallery originals (camera data, 4000px) stay on this computer;
+# only the resized copies in assets/gallery/ go on the website
+Photo Gallery Photos/

@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Josefin+Sans:wght@400;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=56">
+  <link rel="stylesheet" href="css/style.css?v=57">
   <!-- Seasonal look: the Christmas edition shows itself only from Nov 18, 2026 to Jan 10, 2027 (the visitor's own date), then the normal look returns by itself.
        Test with ?theme=christmas or ?theme=classic on the address. Same dates as editions.json in the menu builder. -->
   <script>
@@ -33,10 +33,10 @@
       var t = d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
       var q = location.search, on = /[?&]theme=christmas/.test(q) || (t >= "2026-11-18" && t <= "2027-01-10" && !/[?&]theme=classic/.test(q));
       window.ET_XMAS = on;
-      if (on) { document.documentElement.className += " xmas"; document.write('<link rel="stylesheet" href="css/christmas.css?v=56">'); }
+      if (on) { document.documentElement.className += " xmas"; document.write('<link rel="stylesheet" href="css/christmas.css?v=57">'); }
     })();
   </script>
-  <script src="js/firebase-config.js?v=56"></script>
+  <script src="js/firebase-config.js?v=57"></script>
 </head>
 <body>
 
@@ -378,6 +378,39 @@
           <div class="rule"><span></span></div>
         </header>
 
+        <div class="gallery-grid">
+          <figure class="photo">
+            <div class="photo-mat"><img src="assets/gallery/01-christmas-in-the-room.jpg" alt="The whole room at Christmas, with a tinsel and ornament ceiling, a flocked tree, a wall of bottles and friends settled into sofas and chairs." width="1600" height="1200" loading="lazy"></div>
+          </figure>
+          <figure class="photo">
+            <div class="photo-mat"><img src="assets/gallery/02-bottles-and-laughs.jpg" alt="Friends laughing in leather chairs and a sofa, one holding up a bottle, under the Christmas ceiling and the gold chandelier." width="1600" height="1200" loading="lazy"></div>
+          </figure>
+          <figure class="photo">
+            <div class="photo-mat"><img src="assets/gallery/03-trio-by-the-tree.jpg" alt="Three people with drinks in front of the red velvet curtain, with the lit tree and the burned cedar wall beside them." width="1600" height="1200" loading="lazy"></div>
+          </figure>
+          <figure class="photo">
+            <div class="photo-mat"><img src="assets/gallery/04-by-the-bottle-wall.jpg" alt="Two guests smiling at the camera with drinks, in front of the shelves of whiskey bottles." width="1600" height="1200" loading="lazy"></div>
+          </figure>
+          <figure class="photo">
+            <div class="photo-mat"><img src="assets/gallery/05-red-sofa-under-a-blanket.jpg" alt="Three women laughing together under a green blanket on the red leather sofa, in front of the framed prints on the cedar wall." width="1600" height="1200" loading="lazy"></div>
+          </figure>
+          <figure class="photo">
+            <div class="photo-mat"><img src="assets/gallery/06-easy-tiger-napkin.jpg" alt="A black napkin stamped in gold foil with the Easy Tiger emblem, beside a cocktail on the hammered copper table." width="1600" height="1200" loading="lazy"></div>
+          </figure>
+          <figure class="photo">
+            <div class="photo-mat"><img src="assets/gallery/07-watching-from-the-sofa.jpg" alt="Friends sitting back with drinks, the red velvet curtain behind them and the lit tree at the right." width="1600" height="1200" loading="lazy"></div>
+          </figure>
+          <figure class="photo">
+            <div class="photo-mat"><img src="assets/gallery/08-whiskey-on-the-red-sofa.jpg" alt="A guest relaxing on the red leather sofa with a glass of whiskey, the lit tree and the framed prints on the cedar wall behind." width="1600" height="1200" loading="lazy"></div>
+          </figure>
+          <figure class="photo">
+            <div class="photo-mat"><img src="assets/gallery/09-cedar-wall-and-the-tree.jpg" alt="Three women on the red sofa talking and laughing, with the lit tree and the framed prints on the burned cedar wall." width="1600" height="1200" loading="lazy"></div>
+          </figure>
+          <figure class="photo">
+            <div class="photo-mat"><img src="assets/gallery/10-dogs-on-the-sofa.jpg" alt="Two guests with drinks, a dog in a sweater curled up on the red sofa and another asleep on the rug, under the Christmas ceiling." width="1600" height="1200" loading="lazy"></div>
+          </figure>
+        </div>
+
         <div class="upload">
           <button class="btn btn-solid" type="button" id="add-photo">Add a photo</button>
           <input id="photo-file" type="file" accept="image/*" hidden>
@@ -432,13 +465,13 @@
     <p>Easy Tiger <span aria-hidden="true">&middot;</span> Columbia, Missouri <span aria-hidden="true">&middot;</span> Tagline goes here</p>
   </footer>
 
-  <script src="js/menu-data.js?v=56" charset="utf-8"></script>
-  <script src="js/store.js?v=56"></script>
+  <script src="js/menu-data.js?v=57" charset="utf-8"></script>
+  <script src="js/store.js?v=57"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-  <script src="js/store-firebase.js?v=56"></script>
-  <script src="js/main.js?v=56"></script>
-  <script>if (window.ET_XMAS) document.write('<script src="js/christmas.js?v=56"><\/script>');</script>
+  <script src="js/store-firebase.js?v=57"></script>
+  <script src="js/main.js?v=57"></script>
+  <script>if (window.ET_XMAS) document.write('<script src="js/christmas.js?v=57"><\/script>');</script>
 </body>
 </html>

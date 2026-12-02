@@ -366,10 +366,21 @@ p { margin: 0 0 1rem; }
   gap: 28px;
 }
 .build-grid .photo { width: calc((100% - 56px) / 3); }
+/* Photo Wall gallery: Bradley's own photos, two across so the dark pictures stay big */
+.gallery-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 28px;
+  margin-bottom: 56px;
+}
+.gallery-grid .photo { width: calc((100% - 28px) / 2); }
 @media (max-width: 800px) {
   .wall { grid-template-columns: repeat(2, 1fr); gap: 18px; }
   .build-grid { gap: 18px; }
   .build-grid .photo { width: calc((100% - 18px) / 2); }
+  .gallery-grid { gap: 18px; margin-bottom: 40px; }
+  .gallery-grid .photo { width: 100%; }
 }
 @media (max-width: 480px) {
   .wall { grid-template-columns: 1fr; }

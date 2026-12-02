@@ -65,6 +65,7 @@ Outside the repo, in `Downloads\Easy Tiger Project\` (Bradley's, read-only for C
 - `Easy Tiger Misc\` holds `peephole-options.png` (the side-by-side of the opening options), **`Christmas Preview\`** (the holiday edition in progress, see below) and its zip backup.
 - `Easy Tiger Logo\Easy Tiger Christmas\Easy_Tiger_Christmas_Logo\` is the Christmas logo set (use `Detailed_Color`). The `Bad Version` folder next to it is rejected: treat it like a DO NOT USE folder.
 - `Easy Tiger Webpage\` is the repo (this folder).
+- **`Easy Tiger Webpage\Photo Gallery Photos\`** is where Bradley's Photo Wall gallery photos live (full-size originals, as emailed). It is git-ignored, so the originals (camera data, 4000px) never go public. Only the resized copies in `assets/gallery/` are published. Bradley said (Dec 2, 2026) that from now on gallery photos are stored there; he emails them to himself and asks Claude to add them.
 
 Inside the repo:
 
@@ -80,13 +81,13 @@ js/store-firebase.js    the REAL store (Firestore + Cloudinary), replaces EasySt
 js/firebase-config.js   public connection values + the Knock to Enter fingerprint (no secrets)
 js/menu-data.js         the 110 drinks, generated from the Word menu (see "Updating the menu")
 firestore.rules, firebase.json   database security rules
-assets/logo, build, menu, icons, social, door    pictures and the menu PDF
+assets/logo, build, gallery, menu, icons, social, door    pictures and the menu PDF
 assets/qr/              printable QR codes and sign (git-ignored)
 tools/                  make-menu-data.py, make-knock-hash.py, door-pictures/ (picture recipes)
 CLAUDE.md               this file (see "Open decisions": it is publicly served)
 ```
 
-Always bump the `?v=NN` cache number on the CSS/JS links in `index.html` and `admin.html` when changing those files, so phones don't keep old copies (currently `?v=34` in `index.html`; `admin.html` has its own, `?v=10`).
+Always bump the `?v=NN` cache number on the CSS/JS links in `index.html` and `admin.html` when changing those files, so phones don't keep old copies (currently `?v=57` in `index.html`; `admin.html` has its own, `?v=10`).
 
 ---
 
@@ -108,7 +109,7 @@ Order matters: the top menu follows the same order.
 7. **The Story** (`#story`). **Currently Latin filler text only** (he doesn't want anything real showing yet), in the same layout, plus the "In the room" box also with filler. Real wording is in git history (commit `a6c7e1b` and earlier). Put real text back only when he asks.
 8. **The Build** (`#build`). 29 photos in a centered gallery, **no captions** (he asked), alt text only. Files in `assets/build/` (01 to 06, 07 to 09c and 10 to 12c are 1600px; 00, 02b, 03b, 04b, 05b, 05c, 05d are 640px). 07 to 09c came from `morepics.zip` in his Construction folder on Oct 16, 2026 (painting the walls teal, then the finished teal room with the cedar wall); three show a person painting. 10 to 12c are seven `IMG_52xx.jpeg` files he added on Oct 26, 2026 (finished cedar wall with the chandelier, baseboards going in, the dark doors, the tiger rug, the red sofa with the copper table, a cabinet by the door); they are in story order, not camera-number order. Two show the storage area behind the wall, uncropped on purpose (he said no). Two show a person.
 9. **Guest Book** (`#guestbook`). Name, note, house password, "Sign it". Entries need his approval before they show.
-10. **Photo Wall** (`#photos`). Add a photo, an approval note, a grid of approved photos in gold frames.
+10. **Photo Wall** (`#photos`). First a gallery of Bradley's own photos (`.gallery-grid`, two across on computers, one across on phones, no captions, alt text only; files in `assets/gallery/`, 1600x1200). 10 photos from the Dec 2, 2026 Christmas night (two emails titled "Photo gallery"); the Easy Tiger napkin one is cropped to 4:3 on purpose. Then Add a photo, an approval note, and the guest grid of approved photos in gold frames.
 11. **Extras** (`#extras`). One card: Pours We Remember (empty, placeholder).
 12. **Footer.** "Easy Tiger · Columbia, Missouri · Tagline goes here" (placeholder; he dislikes the old "Keep it between us").
 
@@ -198,6 +199,7 @@ Bradley asked (Nov 18, 2026) to go Christmas now everywhere (skipping a separate
 ## How to do common jobs
 
 - **Update the menu:** Bradley adds bottles through the menu builder (`Easy Tiger Menus\Menu Setup & Instructions`, its CLAUDE.md has the rules), which saves a new Word file and PDF in `Menu Versions`. Use the newest one from there. Run `python tools/make-menu-data.py "<path to the newest docx>"` (needs python-docx; it reads formatting: Heading 1 = type, bold 12pt = drink, italic 9.5 = maker/proof or "Built on", italic 9 = age/mash bill, regular 10 = notes). It stops with a message if it can't tell a House Drink's base spirit (add a word to `BASE_WORDS`). Then copy that build's own `.pdf` (the builder already exports it through Word) over `assets/menu/easy-tiger-menu.pdf`, bump the `?v=`, test, publish. The full numbered steps are in "Standing instruction: update the site when the menu changes" just below; follow those, and they happen automatically after every menu build.
+- **Add or change Photo Wall gallery photos:** originals go in `Photo Gallery Photos\` (never published). Pick the best, non-duplicate ones, fix the rotation, resize to 1600px wide, re-save as JPEG with no camera data into `assets/gallery/` (numbered, short plain names), and add a `<figure class="photo">` to `.gallery-grid` in `index.html`. Add files to git by name, never the whole folder.
 - **Add or change Build photos:** work from copies in his Construction folder (skip anything in a DO NOT USE folder), resize to about 1600px (or keep small ones as they are), re-save as JPEG to drop camera data, put them in `assets/build/`, edit the gallery in `index.html`.
 - **Change the gate words:** see above.
 - **Swap the tiger behind the peephole:** change the `src` in the `.hatch-tiger` block and the glow/blink percentages (`.tiger-glow-*`, `.tiger-lid-*`) in `css/style.css`; the numbers for each picture are in `assets/door/README.md`.
