@@ -266,7 +266,8 @@
   var photoForm = document.getElementById('photo-form');
   var previewEl = document.getElementById('photo-preview');
   var photoStatus = document.getElementById('photo-status');
-  var wallEl = document.getElementById('wall');
+  // Approved guest photos join the same grid as the house photos (marked guest-photo so a refresh only replaces those).
+  var wallEl = document.querySelector('.gallery-grid');
   var pendingDataUrl = '';
 
   // PARKED: the three "Empty frame" tiles shown while no guest photos exist. Set to true to show them again.
@@ -280,15 +281,20 @@
     return f;
   }
 
+  function clearGuestPhotos() {
+    var old = wallEl.querySelectorAll('.guest-photo');
+    for (var i = 0; i < old.length; i++) old[i].remove();
+  }
+
   function showWall() {
     store.listPhotos({ approved: true }).then(function (list) {
-      wallEl.textContent = '';
+      clearGuestPhotos();
       if (!list.length) {
-        if (SHOW_EMPTY_FRAMES) for (var i = 0; i < 3; i++) wallEl.appendChild(emptyFrame());
+        if (SHOW_EMPTY_FRAMES) for (var i = 0; i < 3; i++) { var ph = emptyFrame(); ph.classList.add('guest-photo'); wallEl.appendChild(ph); }
         return;
       }
       list.forEach(function (p) {
-        var fig = el('figure', 'photo');
+        var fig = el('figure', 'photo guest-photo');
         var mat = el('div', 'photo-mat');
         var img = el('img');
         img.src = p.src;
@@ -300,7 +306,7 @@
         wallEl.appendChild(fig);
       });
     }).catch(function () {
-      wallEl.textContent = '';     // the wall just stays empty if the list can't load
+      clearGuestPhotos();     // the guest part just stays empty if the list can't load
     });
   }
 
