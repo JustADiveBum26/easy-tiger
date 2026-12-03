@@ -1216,3 +1216,7 @@ html.gate-open, html.gate-open body { overflow: hidden; }
   .gate.playing .tiger-move, .gate.playing .tiger-lid, .tiger-glow, .gate.playing .gate-line, .gate.playing .gate-light-bg, .gate.playing .gate-emblem,
   .gate.playing .gate-shine, .gate.playing .gate-emblem img, .gate.playing .gate-welcome, .gate.playing .gate-skip { animation: none; }
 }
+
+/* version and update date, in the footer and at the bottom of the admin page (js/version.js fills it in) */
+p.site-version { margin: 12px 0 0; text-align: center; font-family: var(--font-label); font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--softer); }
+.admin p.site-version { margin-top: 48px; }
