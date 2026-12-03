@@ -9,7 +9,24 @@
 //   Approving copies the entry, without the password, into the public collection.
 (function () {
   var cfg = window.EASY_TIGER_CONFIG;
-  if (!cfg || !cfg.firebase || !cfg.firebase.projectId || typeof firebase === 'undefined') return;
+  if (!cfg || !cfg.firebase || !cfg.firebase.projectId) return;   // no setup at all: the demo store stays
+
+  // Set up for real, but the Firebase scripts never loaded (a school or work filter, an ad blocker,
+  // a bad connection). Say so. Falling back to the demo store would tell a guest "thanks" while
+  // their note went nowhere, and would show the demo password on the page.
+  if (typeof firebase === 'undefined') {
+    var OFFLINE = 'The guest book cannot reach the server right now. Try again in a minute.';
+    var no = function () { return Promise.reject(new Error(OFFLINE)); };
+    window.EasyStore = {
+      isDemo: false,
+      listGuestbook: no, addGuestbook: no, approveGuestbook: no, deleteGuestbook: no,
+      listPhotos: no, addPhoto: no, approvePhoto: no, deletePhoto: no,
+      isAdmin: function () { return Promise.resolve(false); },
+      adminSignIn: no,
+      adminSignOut: function () { return Promise.resolve(); }
+    };
+    return;
+  }
 
   firebase.initializeApp(cfg.firebase);
   var db = firebase.firestore();
@@ -74,9 +91,12 @@
     });
   }
 
+  var lastUpload = { dataUrl: '', result: null };   // same photo sent again (wrong password): reuse the upload
+
   function uploadToCloudinary(dataUrl) {
     var c = cfg.cloudinary || {};
     if (!c.cloudName || !c.uploadPreset) return fail('Photo uploads are not set up yet.');
+    if (lastUpload.result && lastUpload.dataUrl === dataUrl) return Promise.resolve(lastUpload.result);
     return fetch(dataUrl).then(function (r) { return r.blob(); }).then(function (blob) {
       var form = new FormData();
       form.append('file', blob, 'photo.jpg');
@@ -85,6 +105,9 @@
     }).then(function (r) {
       if (!r.ok) throw new Error('upload failed');
       return r.json();
+    }).then(function (result) {
+      lastUpload = { dataUrl: dataUrl, result: result };
+      return result;
     });
   }
 
@@ -132,12 +155,15 @@
 
     // ----- admin: Google sign-in, and the rules decide if it is really Bradley -----
     isAdmin: function () {
-      return new Promise(function (resolve) {
+      return new Promise(function (resolve, reject) {
         var off = auth.onAuthStateChanged(function (user) {
           off();
           if (!user) return resolve(false);
           // Only the admin is allowed to read the waiting list, so a successful read means yes.
-          db.collection('photosPending').limit(1).get().then(function () { resolve(true); }, function () { resolve(false); });
+          db.collection('photosPending').limit(1).get().then(function () { resolve(true); }, function (err) {
+            if (err && err.code === 'permission-denied') resolve(false);
+            else reject(new Error('Could not reach the server. Check your connection.'));
+          });
         });
       });
     },

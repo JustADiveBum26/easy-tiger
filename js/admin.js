@@ -23,6 +23,11 @@
     return new Date(ts).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
   }
 
+  // An approve or delete that did not go through says so instead of doing nothing.
+  function failed() {
+    document.getElementById('admin-msg').textContent = 'That did not go through. Check your connection and try again.';
+  }
+
   function photoCard(p, waiting) {
     var card = el('figure', 'photo admin-photo');
     var mat = el('div', 'photo-mat');
@@ -34,10 +39,10 @@
     card.appendChild(el('figcaption', '', (p.caption ? p.caption + ' · ' : '') + niceDate(p.ts)));
     var row = el('div', 'admin-actions');
     if (waiting) {
-      row.appendChild(button('Approve', true, function () { store.approvePhoto(p.id).then(render); }));
+      row.appendChild(button('Approve', true, function () { store.approvePhoto(p.id).then(render, failed); }));
     }
     row.appendChild(button('Delete', false, function () {
-      if (confirm('Delete this photo for good?')) store.deletePhoto(p.id).then(render);
+      if (confirm('Delete this photo for good?')) store.deletePhoto(p.id).then(render, failed);
     }));
     card.appendChild(row);
     return card;
@@ -60,10 +65,10 @@
     row.appendChild(text);
     var actions = el('div', 'admin-actions');
     if (waiting) {
-      actions.appendChild(button('Approve', true, function () { store.approveGuestbook(e.id).then(render); }));
+      actions.appendChild(button('Approve', true, function () { store.approveGuestbook(e.id).then(render, failed); }));
     }
     actions.appendChild(button('Delete', false, function () {
-      if (confirm('Delete this entry?')) store.deleteGuestbook(e.id).then(render);
+      if (confirm('Delete this entry?')) store.deleteGuestbook(e.id).then(render, failed);
     }));
     row.appendChild(actions);
     return row;
@@ -127,13 +132,14 @@
     document.getElementById('signin-msg').textContent = message || '';
   }
 
-  function render() {
+  function render(quiet) {
     store.isAdmin().then(function (ok) {
       if (!ok) { showSignedOut(); return; }
       signinEl.hidden = true;
       panelEl.hidden = false;
+      document.getElementById('admin-msg').textContent = '';
 
-      showGallery();
+      if (quiet !== true) showGallery();      // the gallery only changes when the site does
 
       return Promise.all([
         store.listPhotos({ approved: false }),
@@ -153,6 +159,7 @@
         fill(document.getElementById('gb'), r[3], function (e) { return guestbookRow(e, false); }, 'No entries yet.');
       });
     }).catch(function (err) {
+      if (quiet === true) return;               // an automatic refresh that hit a bad connection: leave the page as it is
       showSignedOut('Something went wrong: ' + err.message);
     });
   }
@@ -166,6 +173,8 @@
 
   render();
 
-  // Quiet refresh so an open (or pinned) tab keeps its count current.
-  setInterval(function () { if (!panelEl.hidden) render(); }, 120000);
+  // Quiet refresh so an open (or pinned) tab keeps its count current. Skipped while the tab is hidden or offline.
+  setInterval(function () {
+    if (!panelEl.hidden && !document.hidden && navigator.onLine !== false) render(true);
+  }, 120000);
 })();

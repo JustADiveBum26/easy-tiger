@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Josefin+Sans:wght@400;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=60">
+  <link rel="stylesheet" href="css/style.css?v=61">
   <!-- Seasonal look: the Christmas edition shows itself only from Nov 18, 2026 to Jan 10, 2027 (the visitor's own date), then the normal look returns by itself.
        Test with ?theme=christmas or ?theme=classic on the address. Same dates as editions.json in the menu builder. -->
   <script>
@@ -33,10 +33,10 @@
       var t = d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
       var q = location.search, on = /[?&]theme=christmas/.test(q) || (t >= "2026-11-18" && t <= "2027-01-10" && !/[?&]theme=classic/.test(q));
       window.ET_XMAS = on;
-      if (on) { document.documentElement.className += " xmas"; document.write('<link rel="stylesheet" href="css/christmas.css?v=60">'); }
+      if (on) { document.documentElement.className += " xmas"; document.write('<link rel="stylesheet" href="css/christmas.css?v=61">'); }
     })();
   </script>
-  <script src="js/firebase-config.js?v=60"></script>
+  <script src="js/firebase-config.js?v=61"></script>
 </head>
 <body>
 
@@ -118,11 +118,11 @@
     <nav class="nav-links" id="nav-links" aria-label="Main">
       <a href="#rules">House Rules</a>
       <a href="#drinks">Drinks</a>
-      <a href="#story">The Story</a>
+      <!-- PARKED (put back with its section): <a href="#story">The Story</a> -->
       <a href="#build">The Build</a>
       <a href="#guestbook">Guest Book</a>
       <a href="#photos">Photos</a>
-      <a href="#extras">Extras</a>
+      <!-- PARKED (put back with its section): <a href="#extras">Extras</a> -->
     </nav>
   </header>
 
@@ -205,6 +205,7 @@
     </section>
 
     <!-- STORY -->
+    <!-- PARKED: The Story. Still placeholder text. To put it back: delete this line and the closing PARKED line below, and restore the nav link marked PARKED near the top.
     <section class="section" id="story">
       <div class="wrap">
         <header class="section-head">
@@ -234,6 +235,7 @@
         </div>
       </div>
     </section>
+    END PARKED: The Story -->
 
     <!-- BUILD -->
     <section class="section teal" id="build">
@@ -350,13 +352,13 @@
         <div class="gb-grid">
           <form class="frame gb-form" id="gb-form">
             <label for="gb-name">Name</label>
-            <input id="gb-name" name="name" type="text" maxlength="60" autocomplete="off" required>
+            <input id="gb-name" name="name" type="text" maxlength="60" autocomplete="name" required>
 
             <label for="gb-note">Note</label>
             <textarea id="gb-note" name="note" rows="4" maxlength="400" required></textarea>
 
             <label for="gb-pass">House password</label>
-            <input id="gb-pass" name="password" type="password" autocomplete="off" required>
+            <input id="gb-pass" name="password" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" required>
 
             <button class="btn btn-solid" type="submit">Sign it</button>
             <p class="form-status" id="gb-status" role="status"></p>
@@ -443,7 +445,7 @@
             <label for="photo-caption">Caption (optional)</label>
             <input id="photo-caption" type="text" maxlength="80" autocomplete="off">
             <label for="photo-pass">House password</label>
-            <input id="photo-pass" type="password" autocomplete="off" required>
+            <input id="photo-pass" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" required>
             <div class="photo-form-buttons">
               <button class="btn btn-solid" type="submit">Send it</button>
               <button class="btn" type="button" id="photo-cancel">Cancel</button>
@@ -460,6 +462,7 @@
     </section>
 
     <!-- EXTRAS -->
+    <!-- PARKED: The Extras ("Pours We Remember"). No entries yet. To put it back: delete this line and the closing PARKED line below, and restore the nav link marked PARKED near the top.
     <section class="section" id="extras">
       <div class="wrap">
         <header class="section-head">
@@ -478,21 +481,23 @@
         </div>
       </div>
     </section>
+    END PARKED: The Extras -->
 
   </main>
 
   <footer class="footer">
     <div class="rule"><span></span></div>
-    <p>Easy Tiger <span aria-hidden="true">&middot;</span> Columbia, Missouri <span aria-hidden="true">&middot;</span> Tagline goes here</p>
+    <!-- PARKED tagline: add <span aria-hidden="true">&middot;</span> Tagline goes here  after Columbia, Missouri once there is a real one -->
+    <p>Easy Tiger <span aria-hidden="true">&middot;</span> Columbia, Missouri</p>
   </footer>
 
-  <script src="js/menu-data.js?v=60" charset="utf-8"></script>
-  <script src="js/store.js?v=60"></script>
+  <script src="js/menu-data.js?v=61" charset="utf-8"></script>
+  <script src="js/store.js?v=61"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-  <script src="js/store-firebase.js?v=60"></script>
-  <script src="js/main.js?v=60"></script>
-  <script>if (window.ET_XMAS) document.write('<script src="js/christmas.js?v=60"><\/script>');</script>
+  <script src="js/store-firebase.js?v=61"></script>
+  <script src="js/main.js?v=61"></script>
+  <script>if (window.ET_XMAS) document.write('<script src="js/christmas.js?v=61"><\/script>');</script>
 </body>
 </html>

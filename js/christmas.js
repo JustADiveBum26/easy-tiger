@@ -6,7 +6,11 @@
   var imgs = document.querySelectorAll('img[src*="assets/logo/easy-tiger-logo"]');
   for (var k = 0; k < imgs.length; k++) {
     var f = imgs[k].getAttribute('src').split('?')[0].split('/').pop();
-    if (LOGO[f]) imgs[k].src = 'assets/xmas/' + LOGO[f];
+    if (LOGO[f]) {
+      imgs[k].src = 'assets/xmas/' + LOGO[f];
+      var alt = imgs[k].getAttribute('alt') || '';
+      if (/Art Deco circle/.test(alt)) imgs[k].alt = alt.replace('in an Art Deco circle', 'in a Christmas wreath');   // the picture changed, so the description does too
+    }
   }
   var emb = document.querySelector('.gate-emblem img');        // the end of the door opening: the wreath cut out of its black square
   if (emb) { emb.src = 'assets/xmas/logo-cutout.png'; emb.width = 760; emb.height = 760; }

@@ -356,7 +356,7 @@ p { margin: 0 0 1rem; }
 
 .wall {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 28px;
 }
 .build-grid {
@@ -378,14 +378,14 @@ p { margin: 0 0 1rem; }
 .gallery-grid .photo:first-child { width: 100%; }  /* the opening shot runs full width */
 .gallery-grid .tall .photo-mat img { aspect-ratio: 3 / 4; }  /* tall phone shots stay uncropped, shown in pairs */
 @media (max-width: 800px) {
-  .wall { grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
   .build-grid { gap: 18px; }
   .build-grid .photo { width: calc((100% - 18px) / 2); }
   .gallery-grid { gap: 18px; margin-bottom: 40px; }
   .gallery-grid .photo { width: 100%; }
 }
 @media (max-width: 480px) {
-  .wall { grid-template-columns: 1fr; }
+  .wall { grid-template-columns: minmax(0, 1fr); }
   .build-grid .photo { width: 100%; }
 }
 
@@ -412,6 +412,7 @@ p { margin: 0 0 1rem; }
 }
 
 .photo figcaption {
+  overflow-wrap: anywhere;   /* a long unbroken caption must not widen the page */
   margin-top: 10px;
   font-size: 1.05rem;
   line-height: 1.4;
@@ -626,11 +627,11 @@ p { margin: 0 0 1rem; }
 
 .gb-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 40px;
   align-items: start;
 }
-@media (max-width: 800px) { .gb-grid { grid-template-columns: 1fr; } }
+@media (max-width: 800px) { .gb-grid { grid-template-columns: minmax(0, 1fr); } }
 
 .gb-form label {
   display: block;
@@ -662,13 +663,13 @@ p { margin: 0 0 1rem; }
 
 .gb-entries { color: var(--soft); }
 
-.gb-entry {
+.gb-entry { min-width: 0;
   padding: 16px 0;
   border-bottom: 1px solid rgba(212, 168, 70, 0.25);
 }
 .gb-entry:first-child { padding-top: 0; }
 .gb-note { margin: 0 0 6px; font-size: 1.2rem; font-style: italic; color: var(--text); overflow-wrap: anywhere; }
-.gb-by { margin: 0; font-family: var(--font-label); font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--softer); }
+.gb-by { overflow-wrap: anywhere; margin: 0; font-family: var(--font-label); font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--softer); }
 .gb-by b { color: var(--gold); font-weight: 600; }
 
 .demo-note {
@@ -841,6 +842,9 @@ html.gate-open, html.gate-open body { overflow: hidden; }
   padding: 30px 28px 26px;
   text-align: center;
   background: rgba(7, 9, 8, .94);
+  max-height: calc(100vh - 24px);          /* short screens or big text: the card scrolls inside itself */
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
   transition: opacity .35s ease, transform .35s ease;
 }
 .gate.open .gate-card, .gate.playing .gate-card { opacity: 0; transform: scale(.97); pointer-events: none; }
@@ -890,6 +894,13 @@ html.gate-open, html.gate-open body { overflow: hidden; }
   color: var(--text);
 }
 .gate-sub { margin: 0 0 20px; font-style: italic; font-size: 1.2rem; color: var(--soft); }
+
+/* phone turned sideways: drop the logo so the card still fits */
+@media (max-height: 480px) {
+  .gate-logo { display: none; }
+  .gate-card { padding: 16px 22px 14px; }
+  .gate-sub { margin-bottom: 10px; }
+}
 
 /* short phone screens: shrink the logo so the whole card fits without scrolling */
 @media (max-height: 720px) {

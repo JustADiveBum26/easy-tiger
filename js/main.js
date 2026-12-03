@@ -217,19 +217,43 @@
     });
   }
 
+  // A send that never answers (bad signal) should say so instead of sitting silent.
+  var SLOW = 'That is taking too long. Check your connection and try again in a minute.';
+  function withTimeout(promise, ms) {
+    return new Promise(function (resolve, reject) {
+      var t = setTimeout(function () { reject(new Error(SLOW)); }, ms);
+      promise.then(function (v) { clearTimeout(t); resolve(v); }, function (e) { clearTimeout(t); reject(e); });
+    });
+  }
+
+  // While a send is out, the button is off and says so, so a second tap can't send it twice.
+  function busy(form, on, label) {
+    var b = form.querySelector('button[type="submit"]');
+    if (!b) return;
+    if (on) { b.dataset.label = b.textContent; b.textContent = label; } else if (b.dataset.label) { b.textContent = b.dataset.label; }
+    b.disabled = on;
+  }
+
+  var gbSending = false;
   gbForm.addEventListener('submit', function (e) {
     e.preventDefault();
+    if (gbSending) return;
+    gbSending = true;
+    busy(gbForm, true, 'Sending...');
     gbStatus.textContent = '';
-    store.addGuestbook({
+    withTimeout(store.addGuestbook({
       name: document.getElementById('gb-name').value,
       note: document.getElementById('gb-note').value,
-      password: document.getElementById('gb-pass').value
-    }).then(function () {
+      password: document.getElementById('gb-pass').value.trim()
+    }), 20000).then(function () {
       gbForm.reset();
       gbStatus.textContent = 'Thanks for coming by. Your note will show up once Bradley approves it.';
       showGuestbook();
     }).catch(function (err) {
       gbStatus.textContent = err.message;
+    }).then(function () {
+      gbSending = false;
+      busy(gbForm, false);
     });
   });
 
@@ -245,6 +269,9 @@
   var wallEl = document.getElementById('wall');
   var pendingDataUrl = '';
 
+  // PARKED: the three "Empty frame" tiles shown while no guest photos exist. Set to true to show them again.
+  var SHOW_EMPTY_FRAMES = false;
+
   function emptyFrame() {
     var f = el('div', 'photo');
     var mat = el('div', 'photo-mat');
@@ -257,7 +284,7 @@
     store.listPhotos({ approved: true }).then(function (list) {
       wallEl.textContent = '';
       if (!list.length) {
-        for (var i = 0; i < 3; i++) wallEl.appendChild(emptyFrame());
+        if (SHOW_EMPTY_FRAMES) for (var i = 0; i < 3; i++) wallEl.appendChild(emptyFrame());
         return;
       }
       list.forEach(function (p) {
@@ -272,6 +299,8 @@
         if (p.caption) fig.appendChild(el('figcaption', '', p.caption));
         wallEl.appendChild(fig);
       });
+    }).catch(function () {
+      wallEl.textContent = '';     // the wall just stays empty if the list can't load
     });
   }
 
@@ -289,14 +318,22 @@
       var url = URL.createObjectURL(file);
       var img = new Image();
       img.onload = function () {
-        var scale = Math.min(1, MAX_SIDE / Math.max(img.naturalWidth, img.naturalHeight));
-        var w = Math.round(img.naturalWidth * scale);
-        var h = Math.round(img.naturalHeight * scale);
-        var canvas = document.createElement('canvas');
-        canvas.width = w; canvas.height = h;
-        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-        URL.revokeObjectURL(url);
-        resolve(canvas.toDataURL('image/jpeg', 0.78));
+        try {
+          var scale = Math.min(1, MAX_SIDE / Math.max(img.naturalWidth, img.naturalHeight));
+          var w = Math.round(img.naturalWidth * scale);
+          var h = Math.round(img.naturalHeight * scale);
+          var canvas = document.createElement('canvas');
+          canvas.width = w; canvas.height = h;
+          var ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#fff';            // see-through PNGs would turn black as a JPEG
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          URL.revokeObjectURL(url);
+          resolve(canvas.toDataURL('image/jpeg', 0.78));
+        } catch (err) {
+          URL.revokeObjectURL(url);
+          reject(new Error('That photo is too big for this phone to get ready. Try a smaller one.'));
+        }
       };
       img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('That file would not open as a photo.')); };
       img.src = url;
@@ -310,6 +347,7 @@
     if (!file) return;
     if (!/^image\//.test(file.type)) { photoStatus.textContent = 'Pick a photo, please.'; fileEl.value = ''; return; }
     if (file.size > MAX_UPLOAD) { photoStatus.textContent = 'That one is over 8 MB. Pick a smaller one.'; fileEl.value = ''; return; }
+    closePhotoForm();                  // a new pick replaces any earlier preview
     photoStatus.textContent = 'Getting it ready...';
     shrink(file).then(function (dataUrl) {
       pendingDataUrl = dataUrl;
@@ -324,17 +362,25 @@
     photoStatus.textContent = '';
   });
 
+  var photoSending = false;
   photoForm.addEventListener('submit', function (e) {
     e.preventDefault();
-    store.addPhoto({
+    if (photoSending) return;
+    photoSending = true;
+    busy(photoForm, true, 'Sending...');
+    photoStatus.textContent = 'Sending your photo...';
+    withTimeout(store.addPhoto({
       dataUrl: pendingDataUrl,
       caption: document.getElementById('photo-caption').value,
-      password: document.getElementById('photo-pass').value
-    }).then(function () {
+      password: document.getElementById('photo-pass').value.trim()
+    }), 45000).then(function () {
       closePhotoForm();
       photoStatus.textContent = 'Got it. It will show up on the wall once Bradley approves it.';
     }).catch(function (err) {
       photoStatus.textContent = err.message;
+    }).then(function () {
+      photoSending = false;
+      busy(photoForm, false);
     });
   });
 
@@ -354,6 +400,15 @@
   var form = document.getElementById('gate-form');
   var input = document.getElementById('gate-input');
   var status = document.getElementById('gate-status');
+
+  // While the door is shut, the page behind it can't be reached with the Tab key (or a screen reader).
+  var behind = document.querySelectorAll('header.nav, main, footer');
+  function lockBehind(on) {
+    for (var i = 0; i < behind.length; i++) {
+      if (on) behind[i].setAttribute('inert', ''); else behind[i].removeAttribute('inert');
+    }
+  }
+  if (!gate.hidden) lockBehind(true);
 
   var WRONG = [
     'The peephole slides shut. Try again.',
@@ -386,6 +441,7 @@
     finished = true;
     clearTimeout(timer);
     gate.hidden = true;
+    lockBehind(false);
     document.documentElement.classList.remove('gate-open');
     toTop();
   }
@@ -468,5 +524,7 @@ window.addEventListener('load', toTop);
     if (e.key === 'Escape' && nav.classList.contains('open')) { setOpen(false); btn.focus(); }
   });
   // turning a tablet sideways (or resizing a window) into the wide layout: close it
-  window.matchMedia('(min-width: 1001px)').addEventListener('change', function (e) { if (e.matches) setOpen(false); });
+  var wide = window.matchMedia('(min-width: 1001px)');
+  var onWide = function (e) { if (e.matches) setOpen(false); };
+  if (wide.addEventListener) wide.addEventListener('change', onWide); else if (wide.addListener) wide.addListener(onWide);   // older Safari only has addListener
 })();

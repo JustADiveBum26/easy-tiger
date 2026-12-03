@@ -55,7 +55,8 @@ service cloud.firestore {
       allow create: if rightPassword()
         && request.resource.data.keys().hasOnly(['src', 'caption', 'key', 'ts'])
         && request.resource.data.src is string
-        && request.resource.data.src.matches('https://res\\.cloudinary\\.com/.*')
+        && request.resource.data.src.matches('https://res\\.cloudinary\\.com/czj4oq2l/.*')
+        && request.resource.data.src.size() <= 300
         && request.resource.data.caption is string
         && request.resource.data.caption.size() <= 80
         && request.resource.data.ts == request.time;
