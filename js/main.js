@@ -534,3 +534,138 @@ window.addEventListener('load', toTop);
   var onWide = function (e) { if (e.matches) setOpen(false); };
   if (wide.addEventListener) wide.addEventListener('change', onWide); else if (wide.addListener) wide.addListener(onWide);   // older Safari only has addListener
 })();
+
+// ---------- Tap a photo to see it full size ----------
+// Works on the Build photos, the Photo Wall and approved guest photos. Arrows (or swipe, or the arrow keys) move to the
+// next one in the same group; Escape, the X, or a tap outside the picture closes it.
+(function () {
+  var GROUPS = '.build-grid, .gallery-grid';
+  var box = null, imgEl, capEl, countEl, closeBtn, prevBtn, nextBtn;
+  var list = [], idx = 0, opener = null, touchX = null;
+
+  function make(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text) n.textContent = text;
+    return n;
+  }
+
+  function build() {
+    box = make('div', 'lightbox');
+    box.hidden = true;
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-modal', 'true');
+    box.setAttribute('aria-label', 'Photo, full size');
+    closeBtn = make('button', 'lb-btn lb-close', '\u00d7');
+    closeBtn.type = 'button';
+    closeBtn.setAttribute('aria-label', 'Close photo');
+    prevBtn = make('button', 'lb-btn lb-prev', '\u2039');
+    prevBtn.type = 'button';
+    prevBtn.setAttribute('aria-label', 'Previous photo');
+    nextBtn = make('button', 'lb-btn lb-next', '\u203a');
+    nextBtn.type = 'button';
+    nextBtn.setAttribute('aria-label', 'Next photo');
+    var stage = make('div', 'lb-stage');
+    imgEl = make('img', 'lb-img');
+    capEl = make('p', 'lb-cap');
+    countEl = make('p', 'lb-count');
+    stage.appendChild(imgEl);
+    stage.appendChild(capEl);
+    stage.appendChild(countEl);
+    box.appendChild(stage);
+    box.appendChild(prevBtn);
+    box.appendChild(nextBtn);
+    box.appendChild(closeBtn);
+    document.body.appendChild(box);
+
+    closeBtn.addEventListener('click', close);
+    prevBtn.addEventListener('click', function () { step(-1); });
+    nextBtn.addEventListener('click', function () { step(1); });
+    // a tap on the dark area (not on the picture or a button) closes it
+    box.addEventListener('click', function (e) { if (e.target === box || e.target === stage) close(); });
+    box.addEventListener('touchstart', function (e) { touchX = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+    box.addEventListener('touchend', function (e) {
+      if (touchX === null || !e.changedTouches.length) return;
+      var dx = e.changedTouches[0].clientX - touchX;
+      touchX = null;
+      if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
+    }, { passive: true });
+  }
+
+  function show() {
+    var img = list[idx];
+    imgEl.src = img.currentSrc || img.src;
+    imgEl.alt = img.alt;
+    var fig = img.closest('figure');
+    var cap = fig && fig.querySelector('figcaption');
+    capEl.textContent = cap ? cap.textContent : '';
+    capEl.hidden = !cap;
+    countEl.textContent = list.length > 1 ? (idx + 1) + ' / ' + list.length : '';
+    prevBtn.hidden = nextBtn.hidden = list.length < 2;
+  }
+
+  function step(d) {
+    if (list.length < 2) return;
+    idx = (idx + d + list.length) % list.length;
+    show();
+  }
+
+  function open(img) {
+    if (!box) build();
+    var group = img.closest(GROUPS);
+    list = Array.prototype.slice.call(group.querySelectorAll('.photo-mat img'));
+    idx = Math.max(0, list.indexOf(img));
+    opener = img;
+    show();
+    box.hidden = false;
+    document.documentElement.classList.add('lb-open');
+    closeBtn.focus();
+  }
+
+  function close() {
+    if (!box || box.hidden) return;
+    box.hidden = true;
+    imgEl.removeAttribute('src');
+    document.documentElement.classList.remove('lb-open');
+    if (opener && document.contains(opener)) { try { opener.focus({ preventScroll: true }); } catch (e) {} }
+    opener = null;
+  }
+
+  document.addEventListener('click', function (e) {
+    var img = e.target.closest && e.target.closest(GROUPS) && e.target.closest('.photo-mat img');
+    if (img) open(img);
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var t = e.target;
+    if (!box || box.hidden) {
+      // Enter or Space on a focused photo opens it (photos are given tabindex below)
+      if ((e.key === 'Enter' || e.key === ' ') && t && t.matches && t.matches('[data-zoom]')) { e.preventDefault(); open(t); }
+      return;
+    }
+    if (e.key === 'Escape') { e.preventDefault(); close(); }
+    else if (e.key === 'ArrowLeft') step(-1);
+    else if (e.key === 'ArrowRight') step(1);
+    else if (e.key === 'Tab') {
+      // keep Tab inside the viewer
+      var btns = [prevBtn, nextBtn, closeBtn].filter(function (b) { return !b.hidden; });
+      var first = btns[0], last = btns[btns.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+
+  // let keyboard users reach the photos too (also runs for guest photos that load in later)
+  function enhance() {
+    var imgs = document.querySelectorAll('.build-grid .photo-mat img, .gallery-grid .photo-mat img');
+    for (var i = 0; i < imgs.length; i++) {
+      if (imgs[i].hasAttribute('data-zoom')) continue;
+      imgs[i].setAttribute('data-zoom', '');
+      imgs[i].setAttribute('tabindex', '0');
+      imgs[i].setAttribute('role', 'button');
+    }
+  }
+  enhance();
+  var grid = document.querySelector('.gallery-grid');
+  if (grid && window.MutationObserver) new MutationObserver(enhance).observe(grid, { childList: true });
+})();
