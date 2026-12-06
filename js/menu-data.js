@@ -334,6 +334,14 @@ const MENU = {
           "notes": "A blend of straight bourbons sourced from several distilleries, a budget-friendly everyday bottle. Nose of caramel, melted butter and fresh apple with vanilla and light cinnamon. Palate is on the light side, mostly oak, vanilla and spice with a round, buttery feel and a touch of orange zest. Finish is dry oak with toasted nuts and cinnamon."
         },
         {
+          "name": "J. Mattingly 1845 Private Barrel Select Blue Collar Whiskey Limited Edition Small Batch Bourbon Whiskey",
+          "maker": "J. Mattingly 1845 Distillery — Frankfort, KY (sourced whiskey)",
+          "proof": "106 Proof",
+          "age": "",
+          "details": "Private barrel pick named 'Blue Collar'",
+          "notes": "A private barrel pick from J. Mattingly 1845's Private Barrel Select program, where the buyer chooses the barrel. The brand adds extra staves to each barrel for more charred oak contact."
+        },
+        {
           "name": "J. Mattingly 1845 Private Barrel Select White Collar Whiskey Limited Edition Small Batch Bourbon Whiskey",
           "maker": "J. Mattingly 1845 Distillery — Frankfort, KY (sourced whiskey)",
           "proof": "106 Proof",
@@ -358,7 +366,7 @@ const MENU = {
           "notes": "Knob Creek's 12 year small batch bourbon. Nose of seasoned oak and cigar box with caramel, vanilla and a raisin-like fruit note. Palate is oak, nuts, vanilla cream and cinnamon, with cherry, candied orange peel and tobacco. Finish is warm and restrained, with vanilla, oak, caramel and cedar."
         },
         {
-          "name": "Knob Creek Single Barrel Select Bourbon",
+          "name": "Knob Creek Country Club of Missouri Single Barrel Select Bourbon",
           "maker": "Jim Beam Distillery (Suntory Global Spirits) — Clermont, KY",
           "proof": "120 Proof",
           "age": "9 Years",
