@@ -16,7 +16,7 @@ window.EASY_TIGER_CONFIG = {
   //   python tools/make-knock-hash.py "the secret words"
   // and paste the long code it prints between the quotes. It is a fun gate, not real security.
   knock: {
-    hash: '59102a40e09be4041275c63274051e813a29120a435fa4dfd06957a905b529af'
+    hash: '810ebb70b4b1bc38e6d72f175235fa43ee5e09f6801682d10aa0aff3f622a701'
   },
   cloudinary: {
     cloudName: 'czj4oq2l',
