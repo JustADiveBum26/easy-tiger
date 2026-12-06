@@ -244,6 +244,14 @@ const MENU = {
           "notes": "Buffalo Trace's 10 year old bourbon, made from its low rye mash bill. Nose of honey, vanilla, toffee, leather and a little orange peel. Palate is caramel and honey with nougat, light oak and baking spice. Finish is medium length, with oak, a touch of fudge and some dried orange."
         },
         {
+          "name": "Eagle Rare Barrel Select",
+          "maker": "Buffalo Trace Distillery — Frankfort, KY",
+          "proof": "90 Proof",
+          "age": "10 Years",
+          "details": "Mash Bill #1 (low rye)",
+          "notes": "A single barrel of Eagle Rare 10, picked by a store or group, bottled at 90 proof. Expect the house profile of honey, vanilla, toffee and orange peel on the nose, caramel, light oak and baking spice on the palate, and a medium, oaky finish. Each picked barrel runs a little differently."
+        },
+        {
           "name": "Elmer T. Lee Single Barrel Bourbon",
           "maker": "Buffalo Trace Distillery — Frankfort, KY",
           "proof": "90 Proof",
@@ -300,6 +308,22 @@ const MENU = {
           "details": "70% corn, 20% rye, 10% malted barley",
           "notes": "A sourced bourbon blend finished in Elk Cove Winery pinot noir barrels in Portland, Oregon. Nose of toffee, marmalade, smoked pecan and clove. Palate is smooth and round, with caramel, baked berries, vanilla bean, cocoa and spice. Finish carries clove, black pepper and dark fruit.",
           "provenance": "Sourced bourbon, finished about five months in Elk Cove pinot noir barrels in Portland, OR"
+        },
+        {
+          "name": "Hardin's Creek High Distillation Profile 8 Year Old Kentucky Straight Bourbon Whiskey",
+          "maker": "James B. Beam Distilling Co. — Clermont, KY",
+          "proof": "109 Proof",
+          "age": "8 Years",
+          "details": "",
+          "notes": "Part of a Hardin's Creek set that changes only the first distillation proof, this one the highest, then ages eight years. Nose of orchard fruit, fresh apple and floral honey. Palate is bright apple and citrus with light honey. Finish is delicate wood spice."
+        },
+        {
+          "name": "Heaven Hill Bottled In Bond Double Mash 9 Year Old Kentucky Straight Bourbon Whiskey",
+          "maker": "Heaven Hill Distillery — Bardstown, KY",
+          "proof": "100 Proof",
+          "age": "9 Years",
+          "details": "Blend of the traditional bourbon (78% corn, 10% rye, 12% malted barley) and wheated (68% corn, 20% wheat, 12% malted barley) mash bills",
+          "notes": "A bottled in bond blend of Heaven Hill's traditional and wheated bourbons. Nose of toasted oak, honey and a hint of white pepper, with brown sugar and stone fruit. Palate is bright and rich with honey and citrus oil. Finish is caramel and baking spice."
         },
         {
           "name": "High West Bourbon",
@@ -465,6 +489,14 @@ const MENU = {
           "provenance": "2026 Estate Collection release, Batch 26-201"
         },
         {
+          "name": "Penelope Estate Collection Single Barrel 10 Year Old Straight Bourbon Whiskey 107 Proof",
+          "maker": "Penelope Bourbon (owned by MGP/Sempreon) — Lawrenceburg, IN",
+          "proof": "107 Proof",
+          "age": "10 Years",
+          "details": "",
+          "notes": "A ten year old single barrel from Penelope's Estate Collection. Single barrels in this line vary from barrel to barrel, and so does the recipe behind them."
+        },
+        {
           "name": "Penelope Four Grain Bourbon",
           "maker": "Penelope Bourbon (owned by MGP/Sempreon) — MGP-sourced (Lawrenceburg, IN)",
           "proof": "80 Proof",
@@ -511,6 +543,14 @@ const MENU = {
           "age": "5 to 6 Years",
           "details": "75% corn, 13% rye, 12% barley",
           "notes": "Single barrel bourbon bottled near cask strength from 5 and 6 year old Kentucky straight bourbon. Nose of gingerbread, toasted oak, vanilla and cola. Palate is hot and spicy with cinnamon and barrel char, then fig and golden raisin. Finish is long and warm with cinnamon and ginger, and a splash of water softens it and brings out more cola."
+        },
+        {
+          "name": "Rabbit Hole Heigold Single Barrel Cask Strength Bourbon",
+          "maker": "Rabbit Hole Distillery — Louisville, KY",
+          "proof": "",
+          "age": "",
+          "details": "70% corn, 25% malted rye, 5% malted barley",
+          "notes": "The cask strength single barrel version of Rabbit Hole's high rye Heigold bourbon. Bold spice up front with butterscotch and citrus, over a soft vanilla cream sweetness."
         },
         {
           "name": "Rabbit Hole The Cheshire Cat Single Barrel Cask Strength Straight Bourbon Whiskey",
@@ -635,6 +675,14 @@ const MENU = {
           "notes": "Wheated bourbon bottled at the same 114 proof it went into the barrel at, here as a single barrel select pick. Nose of cherry, plum, chocolate, caramel and a little orange peel. Palate is rich with caramel, chocolate, cinnamon and black pepper heat. Finish is long with oak, chocolate and a touch of vanilla."
         },
         {
+          "name": "Weller Single Barrel",
+          "maker": "Buffalo Trace Distillery — Frankfort, KY",
+          "proof": "97 Proof",
+          "age": "NAS",
+          "details": "Wheated (Weller wheat recipe)",
+          "notes": "The single barrel member of the Weller wheated line, bottled at 97 proof with no age statement. Nose of cherry and mint fading to vanilla. Palate is caramel and baking spice with a hint of cocoa. Finish is cinnamon, coffee and a little pepper."
+        },
+        {
           "name": "Wheel Horse Bourbon",
           "maker": "Wheel Horse Whiskey — distilled by Owensboro Distilling Co. (Green River Distilling), Owensboro, KY",
           "proof": "101 Proof",
@@ -696,6 +744,14 @@ const MENU = {
     {
       "name": "Rye",
       "drinks": [
+        {
+          "name": "1792 Straight Rye Kentucky Straight Rye Whiskey",
+          "maker": "Barton 1792 Distillery (Sazerac) — Bardstown, KY",
+          "proof": "100 Proof",
+          "age": "NAS",
+          "details": "Undisclosed",
+          "notes": "Barton 1792's first straight rye, made with the brand's signature bourbon yeast and bottled at 100 proof. Nose of warm baking spice, caramel and toasted oak. Palate is rye spice, cinnamon candy and molasses, leaning toward bourbon more than a sharp, dilly rye. Finish is mulling spice and sweet oak."
+        },
         {
           "name": "Barrell Craft Spirits Seagrass Finished Martinique Rum Barrels Rye Whiskey 119.12 Proof",
           "maker": "Barrell Craft Spirits — sourced blend of American and Canadian ryes (IN, TN, Canada)",
@@ -886,6 +942,14 @@ const MENU = {
           "age": "NAS (rye 3 to 5 years, bourbon 4 to 12 years)",
           "details": "Blend of about 60% straight rye (95% rye, 5% malted barley) and 40% straight bourbon (75% corn, 21% rye, 4% malted barley)",
           "notes": "Blend of straight rye and straight bourbon, rye heavy. Nose of dill, rye spice, orange zest, clove and leather. Palate is citrus, caramel and black pepper with a slightly gin-like herbal quality. Finish is medium, with rye spice turning to brown sugar. Brown butter and baked apple spice also show up."
+        },
+        {
+          "name": "Smugglers' Notch Maple Syrup Infused Bourbon",
+          "maker": "Smugglers' Notch Distillery — Vermont",
+          "proof": "90 Proof",
+          "age": "",
+          "details": "Corn, rye and malted barley, infused with Vermont maple syrup",
+          "notes": "The distillery's straight bourbon infused with organic Vermont maple syrup that has been aged in used bourbon barrels. Nose of sweet maple with a hint of chocolate. Palate opens on honey and oak, then cinnamon, maple and smoky vanilla."
         },
         {
           "name": "Yellowstone American Single Malt Whiskey",
