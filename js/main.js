@@ -153,6 +153,125 @@
     else { detailEl.hidden = true; homeEl.hidden = false; }   // cleared: back to the list of types, no jump
   });
 
+  // ----- whiskey by producer -----
+  // Every whiskey grouped by the house that makes it, worked out from the maker line in the menu, so new bottles sort
+  // themselves in. HOUSES only tidies up the different ways one maker is written. BRANDS splits a big house into its lines.
+  var WHISKEY = { 'Bourbon': 1, 'Rye': 1, 'Other American Whiskey': 1 };
+  var HOUSES = [
+    [/^Buffalo Trace/i, 'Buffalo Trace', 'Frankfort, KY \u00b7 owned by Sazerac'],
+    [/^Barton 1792/i, 'Barton 1792', 'Bardstown, KY \u00b7 owned by Sazerac'],
+    [/^Castle & Key Distillery/i, 'Castle & Key', 'Frankfort, KY'],
+    [/^(James B\. Beam|Jim Beam)/i, 'James B. Beam', 'Clermont, KY \u00b7 owned by Suntory Global Spirits'],
+    [/^Maker.?s Mark/i, 'Maker\u2019s Mark', 'Loretto, KY \u00b7 owned by Suntory Global Spirits'],
+    [/^Woodford Reserve/i, 'Woodford Reserve', 'Versailles, KY \u00b7 owned by Brown-Forman'],
+    [/^Old Forester/i, 'Old Forester', 'Louisville, KY \u00b7 owned by Brown-Forman'],
+    [/^Brown-Forman/i, 'Brown-Forman', 'Louisville, KY'],
+    [/^Heaven Hill/i, 'Heaven Hill', 'Bardstown and Louisville, KY'],
+    [/^Wild Turkey/i, 'Wild Turkey', 'Lawrenceburg, KY \u00b7 owned by Campari Group'],
+    [/^Penelope/i, 'Penelope', 'Owned by MGP \u00b7 whiskey sourced in Indiana'],
+    [/^(MGP|Ross & Squibb)/i, 'MGP / Ross & Squibb', 'Lawrenceburg, IN'],
+    [/^(Lux Row|Ezra Brooks)/i, 'Lux Row Distillers', 'Bardstown, KY'],
+    [/^I\.?J\.?W/i, 'IJW Whiskey Co.', 'Kentucky \u00b7 sourced whiskey'],
+    [/^High West/i, 'High West', 'Park City, UT'],
+    [/^Red Line/i, 'Red Line', 'Whiskey sourced in Indiana'],
+    [/^Redwood Empire/i, 'Redwood Empire', 'California \u00b7 blends of sourced whiskey'],
+    [/^Blue Run/i, 'Blue Run', 'Georgetown, KY'],
+    [/^Rabbit Hole/i, 'Rabbit Hole', 'Louisville, KY']
+  ];
+  var BRANDS = ['Weller', 'E.H. Taylor', 'Blanton\u2019s', 'Eagle Rare', 'Benchmark', 'Stagg', 'Elmer T. Lee', 'Sazerac', 'Buffalo Trace',
+    '1792', 'Very Old Barton', 'Knob Creek', 'Booker\u2019s', 'Old Grand Dad', 'Old Tub', 'Hardin\u2019s Creek', 'Evan Williams', 'Bernheim',
+    'Heaven Hill', 'Wild Turkey', 'Russell\u2019s Reserve', 'Ezra Brooks', 'David Nicholson', 'First Call', 'McFarlane\u2019s', 'Rossville Union', 'MGP'];
+
+  function houseOf(maker) {
+    for (var i = 0; i < HOUSES.length; i++) if (HOUSES[i][0].test(maker)) return { name: HOUSES[i][1], where: HOUSES[i][2] };
+    var parts = (maker || 'Maker not listed').split(' \u2014 ');
+    return { name: parts[0].replace(/\s*\(.*?\)/g, '').trim(), where: (parts[1] || '').replace(/\s*[(;].*$/, '') };
+  }
+
+  function brandOf(name) {
+    var n = plain(name);
+    for (var i = 0; i < BRANDS.length; i++) if (n.indexOf(plain(BRANDS[i])) !== -1) return BRANDS[i];
+    return 'Other';
+  }
+
+  function makers() {
+    var byName = {}, list = [];
+    function get(h) {
+      if (!byName[h.name]) { byName[h.name] = { name: h.name, where: h.where, pours: [], also: [], forOthers: [] }; list.push(byName[h.name]); }
+      return byName[h.name];
+    }
+    cats.forEach(function (cat) {
+      if (WHISKEY[cat.name]) cat.drinks.forEach(function (d) { get(houseOf(d.maker)).pours.push({ d: d, cat: cat }); });
+    });
+    cats.forEach(function (cat) {
+      if (cat.name === 'House Drinks') return;
+      cat.drinks.forEach(function (d) {
+        var h = houseOf(d.maker);
+        if (!WHISKEY[cat.name] && byName[h.name]) byName[h.name].also.push(d.name + ' (' + cat.name.toLowerCase() + ')');
+        var at = /distilled at ([^,()]+)/i.exec(d.maker || '');
+        if (at) { var other = houseOf(at[1].trim()); if (other.name !== h.name && byName[other.name]) byName[other.name].forOthers.push(d.name); }
+      });
+    });
+    return list.sort(function (a, b) { return b.pours.length - a.pours.length || a.name.localeCompare(b.name); });
+  }
+
+  function houseBlock(h, most) {
+    var box = el('details', 'house');
+    var sum = el('summary');
+    var top = el('span', 'house-top');
+    top.appendChild(el('span', 'house-name', h.name));
+    top.appendChild(el('span', 'house-n', String(h.pours.length)));
+    sum.appendChild(top);
+    if (h.where) sum.appendChild(el('span', 'house-where', h.where));
+    var bar = el('span', 'house-bar');
+    var fill = el('span');
+    fill.style.width = Math.round(100 * h.pours.length / most) + '%';
+    bar.appendChild(fill);
+    sum.appendChild(bar);
+    box.appendChild(sum);
+
+    var inner = el('div', 'house-pours');
+    var lines = {}, order = [];
+    h.pours.forEach(function (p) {
+      var b = brandOf(p.d.name);
+      if (!lines[b]) { lines[b] = []; order.push(b); }
+      lines[b].push(p);
+    });
+    order.sort(function (a, b) { return (a === 'Other') - (b === 'Other') || lines[b].length - lines[a].length || a.localeCompare(b); });
+    order.forEach(function (b) {
+      if (order.length > 1) inner.appendChild(el('h4', 'drink-group', b + ' \u00b7 ' + lines[b].length));
+      lines[b].forEach(function (p) {
+        var row = drinkRow(p.d, p.cat, true);
+        var maker = row.querySelector('.drink-maker');
+        if (p.d.maker) maker.removeChild(maker.firstChild);   // the heading already says who made it; keep just the type
+        inner.appendChild(row);
+      });
+    });
+    if (h.forOthers.length) inner.appendChild(el('p', 'house-also', 'Also distilled here for others: ' + h.forOthers.join(', ')));
+    if (h.also.length) inner.appendChild(el('p', 'house-also', 'Also on our shelf from them: ' + h.also.join(', ')));
+    box.appendChild(inner);
+    return box;
+  }
+
+  function openMakers() {
+    var all = makers();
+    var big = all.filter(function (h) { return h.pours.length > 1 || h.also.length || h.forOthers.length; });
+    var singles = all.filter(function (h) { return big.indexOf(h) === -1; }).sort(function (a, b) { return a.name.localeCompare(b.name); });
+    var total = all.reduce(function (n, h) { return n + h.pours.length; }, 0);
+    searchEl.value = '';
+    titleEl.textContent = 'Whiskey by Producer';
+    countEl.textContent = total + ' whiskeys from ' + all.length + ' producers \u00b7 tap a name to open it';
+    listEl.textContent = '';
+    var most = all.length ? all[0].pours.length : 1;
+    big.forEach(function (h) { listEl.appendChild(houseBlock(h, most)); });
+    if (singles.length) {
+      listEl.appendChild(el('h4', 'drink-group house-singles', 'Producers with one whiskey'));
+      singles.forEach(function (h) { h.pours.forEach(function (p) { listEl.appendChild(drinkRow(p.d, p.cat, true)); }); });
+    }
+    showDetail();
+    scrollToDrinks();
+  }
+
   cats.forEach(function (cat) {
     var li = el('li');
     var b = el('button', 'menu-type');
@@ -163,6 +282,18 @@
     li.appendChild(b);
     typesEl.appendChild(li);
   });
+
+  // the extra row under the types: the same whiskeys, arranged by who makes them
+  (function () {
+    var li = el('li');
+    var b = el('button', 'menu-type menu-type-makers');
+    b.type = 'button';
+    b.appendChild(el('span', 'menu-type-name', 'Whiskey by Producer'));
+    b.appendChild(el('span', 'menu-type-n', String(makers().length)));
+    b.addEventListener('click', openMakers);
+    li.appendChild(b);
+    typesEl.appendChild(li);
+  })();
 
   backEl.addEventListener('click', closeType);
 })();

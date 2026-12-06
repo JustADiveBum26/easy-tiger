@@ -623,6 +623,24 @@ p { margin: 0 0 1rem; }
   .drink-glass { height: 40px; }
 }
 
+/* whiskey by producer: one block per distillery, with a thin gold bar showing how many of theirs are on the shelf */
+.menu-type-makers .menu-type-name { color: var(--gold); }
+.house { border-bottom: 1px solid rgba(212, 168, 70, 0.25); }
+.house > summary { display: block; padding: 14px 4px 12px; cursor: pointer; list-style: none; }
+.house > summary::-webkit-details-marker { display: none; }
+.house-top { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; }
+.house-name { font-family: var(--font-head); font-size: 1.25rem; color: var(--text); }
+.house > summary:hover .house-name, .house[open] > summary .house-name { color: var(--gold); }
+.house-n { font-family: var(--font-label); font-size: 0.9rem; color: var(--gold); }
+.house-where { display: block; font-style: italic; font-size: 1rem; color: var(--softer); }
+.house-bar { display: block; height: 5px; margin-top: 8px; background: rgba(212, 168, 70, 0.14); }
+.house-bar span { display: block; height: 100%; min-width: 5px; background: var(--gold); }
+.house-pours { padding: 0 0 14px 14px; border-left: 1px solid rgba(212, 168, 70, 0.45); }
+.house-pours > .drink:last-of-type { border-bottom: 0; }
+.house-also { margin: 12px 0 0; font-size: 1.05rem; font-style: italic; color: var(--soft); }
+.menu-list > .house-singles { margin-top: 34px; }
+@media (max-width: 480px) { .house-pours { padding-left: 10px; } }
+
 /* ---------- Guest book ---------- */
 
 .gb-grid {
