@@ -32,7 +32,7 @@ const MENU = {
         },
         {
           "name": "Angel's Envy Port Wine Barrel Finish Kentucky Straight Bourbon Whiskey",
-          "maker": "Angel's Envy Distillery — Louisville, KY",
+          "maker": "Angel's Envy Distillery (Bacardi) — Louisville, KY",
           "proof": "86.6 Proof",
           "age": "NAS",
           "details": "72% corn, 18% rye, 10% malted barley",
@@ -40,7 +40,7 @@ const MENU = {
         },
         {
           "name": "Benchmark Single Barrel Hand Picked Kentucky Straight Bourbon Whiskey",
-          "maker": "Buffalo Trace Distillery — Frankfort, KY",
+          "maker": "Buffalo Trace Distillery (Sazerac) — Frankfort, KY",
           "proof": "95 Proof",
           "age": "NAS (4 years minimum)",
           "details": "Mash Bill #1 (low rye)",
@@ -48,7 +48,7 @@ const MENU = {
         },
         {
           "name": "Benchmark Top Floor Elevation Matters Kentucky Straight Bourbon Whiskey",
-          "maker": "Buffalo Trace Distillery — Frankfort, KY",
+          "maker": "Buffalo Trace Distillery (Sazerac) — Frankfort, KY",
           "proof": "86 Proof",
           "age": "NAS",
           "details": "Mash Bill #1 (low rye)",
@@ -56,7 +56,7 @@ const MENU = {
         },
         {
           "name": "Bib & Tucker Double Char",
-          "maker": "Bib & Tucker (35 Maple Street Spirits) — sourced, Tennessee",
+          "maker": "Bib & Tucker (Deutsch Family Wine & Spirits) — sourced, Tennessee",
           "proof": "88 Proof",
           "age": "6 Years",
           "details": "Undisclosed",
@@ -64,7 +64,7 @@ const MENU = {
         },
         {
           "name": "Bib & Tucker Small Batch Bourbon 6 Year Old",
-          "maker": "Bib & Tucker (35 Maple Street Spirits) — sourced, Tennessee",
+          "maker": "Bib & Tucker (Deutsch Family Wine & Spirits) — sourced, Tennessee",
           "proof": "92 Proof",
           "age": "6 Years",
           "details": "70% corn, 26% rye, 4% malted barley",
@@ -72,7 +72,7 @@ const MENU = {
         },
         {
           "name": "Blanton's Original Single Barrel Kentucky Straight Bourbon Whiskey",
-          "maker": "Buffalo Trace Distillery — Frankfort, KY",
+          "maker": "Buffalo Trace Distillery (Sazerac) — Frankfort, KY",
           "proof": "93 Proof",
           "age": "NAS",
           "details": "Mash Bill #2 (higher rye)",
@@ -80,7 +80,7 @@ const MENU = {
         },
         {
           "name": "Blanton's The Original Single Barrel Kentucky Straight Bourbon Whiskey Dumped On 7-13-21",
-          "maker": "Buffalo Trace Distillery — Frankfort, KY",
+          "maker": "Buffalo Trace Distillery (Sazerac) — Frankfort, KY",
           "proof": "93 Proof",
           "age": "NAS",
           "details": "Mash Bill #2 (higher rye)",
@@ -89,7 +89,7 @@ const MENU = {
         },
         {
           "name": "Blanton's The Original Single Barrel Warehouse H Bourbon Whiskey Dumped On 2-17-20",
-          "maker": "Buffalo Trace Distillery — Frankfort, KY",
+          "maker": "Buffalo Trace Distillery (Sazerac) — Frankfort, KY",
           "proof": "93 Proof",
           "age": "NAS",
           "details": "Mash Bill #2 (higher rye)",
@@ -98,7 +98,7 @@ const MENU = {
         },
         {
           "name": "Blue Run High Rye 1985 Bears 40th Anniversary Celebration Kentucky Straight Bourbon Whiskey",
-          "maker": "Blue Run Spirits — Georgetown, KY",
+          "maker": "Blue Run Spirits (Molson Coors) — Georgetown, KY",
           "proof": "111 Proof",
           "age": "4 Years",
           "details": "High rye",
@@ -106,7 +106,7 @@ const MENU = {
         },
         {
           "name": "Blue Run Reflection 1 Kentucky Straight Bourbon Whiskey",
-          "maker": "Blue Run Spirits — Georgetown, KY (distilled at Castle & Key, Frankfort, KY)",
+          "maker": "Blue Run Spirits (Molson Coors) — Georgetown, KY (distilled at Castle & Key, Frankfort, KY)",
           "proof": "95 Proof",
           "age": "NAS (at least 4 years)",
           "details": "Undisclosed",
@@ -114,7 +114,7 @@ const MENU = {
         },
         {
           "name": "Booker's 2023-01 Charlie's Batch",
-          "maker": "Jim Beam (Suntory) — Clermont, KY",
+          "maker": "Jim Beam Distillery (Suntory Global Spirits) — Clermont, KY",
           "proof": "126.6 Proof",
           "age": "7 Years, 1 Month, 8 Days",
           "details": "77% corn, 13% rye, 10% malted barley",
@@ -123,7 +123,7 @@ const MENU = {
         },
         {
           "name": "Buffalo Trace Barrel Select",
-          "maker": "Buffalo Trace Distillery — Frankfort, KY",
+          "maker": "Buffalo Trace Distillery (Sazerac) — Frankfort, KY",
           "proof": "90 Proof",
           "age": "NAS",
           "details": "Mash Bill #1 (low rye)",
@@ -131,7 +131,7 @@ const MENU = {
         },
         {
           "name": "Buffalo Trace Kentucky Straight Bourbon Whiskey",
-          "maker": "Buffalo Trace Distillery — Frankfort, KY",
+          "maker": "Buffalo Trace Distillery (Sazerac) — Frankfort, KY",
           "proof": "90 Proof",
           "age": "NAS",
           "details": "Mash Bill #1 (low rye)",
@@ -156,7 +156,7 @@ const MENU = {
         },
         {
           "name": "Chicken Cock Reserve Cask 6 Year Old Bourbon",
-          "maker": "Chicken Cock Whiskey (Grain & Barrel Spirits) — distilled in Bardstown, KY",
+          "maker": "Chicken Cock Whiskey (Next Century Spirits) — distilled in Bardstown, KY",
           "proof": "115 Proof",
           "age": "6 Years",
           "details": "70% corn, 21% rye, 9% malted barley",
@@ -165,7 +165,7 @@ const MENU = {
         },
         {
           "name": "Colonel E.H. Taylor Barrel Proof",
-          "maker": "Buffalo Trace Distillery — Frankfort, KY",
+          "maker": "Buffalo Trace Distillery (Sazerac) — Frankfort, KY",
           "proof": "Varies by batch (over 125)",
           "age": "NAS",
           "details": "Mash Bill #1 (low rye)",
@@ -173,7 +173,7 @@ const MENU = {
         },
         {
           "name": "Colonel E.H. Taylor Single Barrel Straight Kentucky Bourbon Whiskey",
-          "maker": "Buffalo Trace Distillery — Frankfort, KY",
+          "maker": "Buffalo Trace Distillery (Sazerac) — Frankfort, KY",
           "proof": "100 Proof",
           "age": "NAS (bottled in bond, 4 year minimum)",
           "details": "Mash Bill #1 (low rye)",
@@ -181,7 +181,7 @@ const MENU = {
         },
         {
           "name": "Colonel E.H. Taylor Small Batch Bottled In Bond Straight Kentucky Bourbon Whiskey",
-          "maker": "Buffalo Trace Distillery — Frankfort, KY",
+          "maker": "Buffalo Trace Distillery (Sazerac) — Frankfort, KY",
           "proof": "100 Proof",
           "age": "NAS (bottled in bond, 4 year minimum)",
           "details": "Mash Bill #1 (low rye)",
@@ -221,7 +221,7 @@ const MENU = {
         },
         {
           "name": "David Nicholson Reserve",
-          "maker": "Lux Row Distillers — Bardstown, KY (sourced)",
+          "maker": "Lux Row Distillers (Sempreon) — Bardstown, KY (sourced)",
           "proof": "100 Proof",
           "age": "NAS",
           "details": "High rye",
@@ -237,7 +237,7 @@ const MENU = {
         },
         {
           "name": "Eagle Rare 10 Year",
-          "maker": "Buffalo Trace Distillery — Frankfort, KY",
+          "maker": "Buffalo Trace Distillery (Sazerac) — Frankfort, KY",
           "proof": "90 Proof",
           "age": "10 Years",
           "details": "Mash Bill #1 (low rye)",
@@ -245,7 +245,7 @@ const MENU = {
         },
         {
           "name": "Eagle Rare Barrel Select",
-          "maker": "Buffalo Trace Distillery — Frankfort, KY",
+          "maker": "Buffalo Trace Distillery (Sazerac) — Frankfort, KY",
           "proof": "90 Proof",
           "age": "10 Years",
           "details": "Mash Bill #1 (low rye)",
@@ -253,7 +253,7 @@ const MENU = {
         },
         {
           "name": "Elmer T. Lee Single Barrel Bourbon",
-          "maker": "Buffalo Trace Distillery — Frankfort, KY",
+          "maker": "Buffalo Trace Distillery (Sazerac) — Frankfort, KY",
           "proof": "90 Proof",
           "age": "NAS",
           "details": "Mash Bill #2 (higher rye)",
@@ -269,7 +269,7 @@ const MENU = {
         },
         {
           "name": "Ezra Brooks Distiller's Collection Barrel Program",
-          "maker": "Ezra Brooks/Lux Row Distillers — Bardstown, KY",
+          "maker": "Ezra Brooks / Lux Row Distillers (Sempreon) — Bardstown, KY",
           "proof": "107 Proof",
           "age": "NAS",
           "details": "",
@@ -278,7 +278,7 @@ const MENU = {
         },
         {
           "name": "Ezra Brooks Kentucky Straight Bourbon Whiskey",
-          "maker": "Lux Row Distillers — Bardstown, KY",
+          "maker": "Lux Row Distillers (Sempreon) — Bardstown, KY",
           "proof": "90 Proof",
           "age": "NAS",
           "details": "Corn, rye and malted barley",
@@ -286,7 +286,7 @@ const MENU = {
         },
         {
           "name": "Few Bourbon",
-          "maker": "FEW Spirits — Evanston, IL",
+          "maker": "FEW Spirits (Heaven Hill) — Evanston, IL",
           "proof": "93 Proof",
           "age": "NAS",
           "details": "70% corn, 20% rye, 10% malted barley",
@@ -327,7 +327,7 @@ const MENU = {
         },
         {
           "name": "High West Bourbon",
-          "maker": "High West Distillery — Park City, UT (sourced bourbon)",
+          "maker": "High West Distillery (Constellation Brands) — Park City, UT (sourced bourbon)",
           "proof": "92 Proof",
           "age": "2 to 13 Years (blend)",
           "details": "Blend of 75% corn, 21% rye, 4% malted barley and 84% corn, 8% rye, 8% malted barley",
@@ -335,7 +335,7 @@ const MENU = {
         },
         {
           "name": "J. Mattingly 1845 Private Barrel Select Blue Collar Whiskey Limited Edition Small Batch Bourbon Whiskey",
-          "maker": "J. Mattingly 1845 Distillery — Frankfort, KY (sourced whiskey)",
+          "maker": "J. Mattingly 1845 Distillery (Gold Corn & Co.) — Frankfort, KY (sourced whiskey)",
           "proof": "106 Proof",
           "age": "",
           "details": "Private barrel pick named 'Blue Collar'",
@@ -343,7 +343,7 @@ const MENU = {
         },
         {
           "name": "J. Mattingly 1845 Private Barrel Select White Collar Whiskey Limited Edition Small Batch Bourbon Whiskey",
-          "maker": "J. Mattingly 1845 Distillery — Frankfort, KY (sourced whiskey)",
+          "maker": "J. Mattingly 1845 Distillery (Gold Corn & Co.) — Frankfort, KY (sourced whiskey)",
           "proof": "106 Proof",
           "age": "",
           "details": "Private barrel pick named 'White Collar'",
@@ -351,7 +351,7 @@ const MENU = {
         },
         {
           "name": "Kentucky Owl The Wiseman Kentucky Straight Bourbon Whiskey",
-          "maker": "Kentucky Owl, distilled with Bardstown Bourbon Company — Bardstown, KY (blended with sourced Kentucky bourbon)",
+          "maker": "Kentucky Owl (Stoli Group) — made with Bardstown Bourbon Company, Bardstown, KY (blended with sourced Kentucky bourbon)",
           "proof": "90.8 Proof",
           "age": "NAS (blend of 4, 5.5 and 8.5 Years)",
           "details": "Undisclosed (blend includes wheated and high-rye bourbons)",
@@ -424,7 +424,7 @@ const MENU = {
         },
         {
           "name": "Old Bardstown Kentucky Straight Bourbon Whiskey",
-          "maker": "Willett Distillery (Kentucky Bourbon Distillers) — Bardstown, KY",
+          "maker": "Willett Distillery — Bardstown, KY",
           "proof": "90 Proof",
           "age": "NAS",
           "details": "72% corn, 13% rye, 15% malted barley",
@@ -432,7 +432,7 @@ const MENU = {
         },
         {
           "name": "Old Forester 2026 Birthday Bourbon",
-          "maker": "Old Forester — Louisville, KY",
+          "maker": "Old Forester (Brown-Forman) — Louisville, KY",
           "proof": "97 Proof",
           "age": "11 Years",
           "details": "72% corn, 18% rye, 10% malted barley",
@@ -441,7 +441,7 @@ const MENU = {
         },
         {
           "name": "Old Grand Dad 80 Proof",
-          "maker": "Jim Beam Distillery (Beam Suntory) — Clermont, KY",
+          "maker": "Jim Beam Distillery (Suntory Global Spirits) — Clermont, KY",
           "proof": "80 Proof",
           "age": "NAS",
           "details": "63% corn, 27% rye, 10% malted barley",
@@ -449,7 +449,7 @@ const MENU = {
         },
         {
           "name": "Old Grand Dad Bonded 100 Proof Kentucky Straight Bourbon Whiskey",
-          "maker": "Jim Beam Distillery (Beam Suntory) — Clermont, KY",
+          "maker": "Jim Beam Distillery (Suntory Global Spirits) — Clermont, KY",
           "proof": "100 Proof",
           "age": "4 Years (bonded)",
           "details": "63% corn, 27% rye, 10% malted barley",
@@ -457,7 +457,7 @@ const MENU = {
         },
         {
           "name": "Old Tub 'Unfiltered' Bourbon",
-          "maker": "Jim Beam Distillery (Beam Suntory) — Clermont, KY",
+          "maker": "Jim Beam Distillery (Suntory Global Spirits) — Clermont, KY",
           "proof": "100 Proof",
           "age": "4 Years (bonded, minimum)",
           "details": "75% corn, 13% rye, 12% malted barley",
@@ -465,7 +465,7 @@ const MENU = {
         },
         {
           "name": "Penelope 'Cooper Series: Rose Cask' Bourbon",
-          "maker": "Penelope Bourbon (owned by MGP/Sempreon) — MGP-sourced (Lawrenceburg, IN)",
+          "maker": "Penelope Bourbon (Sempreon) — MGP-sourced (Lawrenceburg, IN)",
           "proof": "94 Proof",
           "age": "NAS",
           "details": "74% corn, 16% wheat, 7% rye, 3% malted barley",
@@ -473,7 +473,7 @@ const MENU = {
         },
         {
           "name": "Penelope Cooper Series Havana",
-          "maker": "Penelope Bourbon (owned by MGP/Sempreon) — MGP-sourced (Lawrenceburg, IN)",
+          "maker": "Penelope Bourbon (Sempreon) — MGP-sourced (Lawrenceburg, IN)",
           "proof": "93 Proof",
           "age": "4 Years",
           "details": "74% corn, 7% rye, 16% wheat, 3% malted barley",
@@ -481,7 +481,7 @@ const MENU = {
         },
         {
           "name": "Penelope Estate Collection 10 Year Old Private Select Blend Of Straight Bourbon Whiskey",
-          "maker": "Penelope Bourbon (owned by MGP/Sempreon) — Ross & Squibb Distillery (MGP), Lawrenceburg, IN",
+          "maker": "Penelope Bourbon (Sempreon) — Ross & Squibb Distillery (MGP), Lawrenceburg, IN",
           "proof": "106.8 Proof",
           "age": "10 Years",
           "details": "74% corn, 20% rye, 5% malted barley, 1% wheat",
@@ -489,7 +489,7 @@ const MENU = {
         },
         {
           "name": "Penelope Estate Collection 10 Year Old Private Select Blend Of Straight Bourbon Whiskey 102.2 Proof",
-          "maker": "Penelope Bourbon (owned by MGP/Sempreon) — Lawrenceburg, IN",
+          "maker": "Penelope Bourbon (Sempreon) — Lawrenceburg, IN",
           "proof": "102.2 Proof",
           "age": "10 Years",
           "details": "74% corn, 20% rye, 5% malted barley, 1% wheat",
@@ -498,7 +498,7 @@ const MENU = {
         },
         {
           "name": "Penelope Estate Collection Single Barrel 10 Year Old Straight Bourbon Whiskey 107 Proof",
-          "maker": "Penelope Bourbon (owned by MGP/Sempreon) — Lawrenceburg, IN",
+          "maker": "Penelope Bourbon (Sempreon) — Lawrenceburg, IN",
           "proof": "107 Proof",
           "age": "10 Years",
           "details": "",
@@ -506,7 +506,7 @@ const MENU = {
         },
         {
           "name": "Penelope Four Grain Bourbon",
-          "maker": "Penelope Bourbon (owned by MGP/Sempreon) — MGP-sourced (Lawrenceburg, IN)",
+          "maker": "Penelope Bourbon (Sempreon) — MGP-sourced (Lawrenceburg, IN)",
           "proof": "80 Proof",
           "age": "4 Years",
           "details": "75% corn, 15% wheat, 7% rye, 3% malted barley",
@@ -514,7 +514,7 @@ const MENU = {
         },
         {
           "name": "Penelope Four Grain Straight Wheated Bourbon Whiskey",
-          "maker": "Penelope Bourbon (owned by MGP/Sempreon) — MGP-sourced (Lawrenceburg, IN)",
+          "maker": "Penelope Bourbon (Sempreon) — MGP-sourced (Lawrenceburg, IN)",
           "proof": "95 Proof",
           "age": "NAS",
           "details": "74% corn, 16% wheat, 7% rye, 3% malted barley",
@@ -522,7 +522,7 @@ const MENU = {
         },
         {
           "name": "Penelope Madagascar",
-          "maker": "Penelope Bourbon (bottled by Sempreon, formerly MGP Ingredients) — MGP-sourced (Lawrenceburg, IN)",
+          "maker": "Penelope Bourbon (Sempreon) — MGP-sourced (Lawrenceburg, IN)",
           "proof": "99 Proof",
           "age": "NAS",
           "details": "74% corn, 16% wheat, 7% rye, 3% malted barley",
@@ -530,7 +530,7 @@ const MENU = {
         },
         {
           "name": "Penelope Rio Double Cask Finished In Honey And Amburana Barrels Straight Bourbon Whiskey",
-          "maker": "Penelope Bourbon (bottled by Sempreon, formerly MGP Ingredients) — MGP-sourced (Lawrenceburg, IN)",
+          "maker": "Penelope Bourbon (Sempreon) — MGP-sourced (Lawrenceburg, IN)",
           "proof": "98 Proof",
           "age": "NAS",
           "details": "74% corn, 16% wheat, 7% rye, 3% malted barley",
@@ -538,7 +538,7 @@ const MENU = {
         },
         {
           "name": "Penelope Toasted Marshmallow Toast Bourbon",
-          "maker": "Penelope Bourbon (Luxco/MGP) — MGP-sourced (Lawrenceburg, IN)",
+          "maker": "Penelope Bourbon (Sempreon) — MGP-sourced (Lawrenceburg, IN)",
           "proof": "110 Proof",
           "age": "5 Years",
           "details": "75% corn, 21% rye, 4% malted barley",
@@ -554,7 +554,7 @@ const MENU = {
         },
         {
           "name": "Rabbit Hole Heigold Single Barrel Cask Strength Bourbon",
-          "maker": "Rabbit Hole Distillery — Louisville, KY",
+          "maker": "Rabbit Hole Distillery (Pernod Ricard) — Louisville, KY",
           "proof": "",
           "age": "",
           "details": "70% corn, 25% malted rye, 5% malted barley",
@@ -562,7 +562,7 @@ const MENU = {
         },
         {
           "name": "Rabbit Hole The Cheshire Cat Single Barrel Cask Strength Straight Bourbon Whiskey",
-          "maker": "Rabbit Hole Distillery — Louisville, KY",
+          "maker": "Rabbit Hole Distillery (Pernod Ricard) — Louisville, KY",
           "proof": "109.5 Proof",
           "age": "4 to 6 Years",
           "details": "70% corn, 25% malted rye, 5% malted barley",
@@ -610,7 +610,7 @@ const MENU = {
         },
         {
           "name": "Stagg Batch #22A",
-          "maker": "Buffalo Trace Distillery — Frankfort, KY",
+          "maker": "Buffalo Trace Distillery (Sazerac) — Frankfort, KY",
           "proof": "132.2 Proof",
           "age": "NAS (about 8 years)",
           "details": "Mash Bill #1 (low rye)",
@@ -668,7 +668,7 @@ const MENU = {
         },
         {
           "name": "Weller Antique 107 Kentucky Straight Wheated Bourbon Whiskey",
-          "maker": "Buffalo Trace Distillery — Frankfort, KY",
+          "maker": "Buffalo Trace Distillery (Sazerac) — Frankfort, KY",
           "proof": "107 Proof",
           "age": "NAS",
           "details": "Wheated (Weller wheat recipe)",
@@ -676,7 +676,7 @@ const MENU = {
         },
         {
           "name": "Weller Full Proof Barrel Select",
-          "maker": "Buffalo Trace Distillery — Frankfort, KY",
+          "maker": "Buffalo Trace Distillery (Sazerac) — Frankfort, KY",
           "proof": "114 Proof",
           "age": "NAS",
           "details": "Wheated (Weller wheat recipe)",
@@ -684,7 +684,7 @@ const MENU = {
         },
         {
           "name": "Weller Single Barrel",
-          "maker": "Buffalo Trace Distillery — Frankfort, KY",
+          "maker": "Buffalo Trace Distillery (Sazerac) — Frankfort, KY",
           "proof": "97 Proof",
           "age": "NAS",
           "details": "Wheated (Weller wheat recipe)",
@@ -708,7 +708,7 @@ const MENU = {
         },
         {
           "name": "Wilderness Trail High Rye Bourbon Family Reserve",
-          "maker": "Wilderness Trail Distillery — Danville, KY",
+          "maker": "Wilderness Trail Distillery (Campari Group) — Danville, KY",
           "proof": "115.4 Proof",
           "age": "NAS",
           "details": "64% corn, 24% rye, 12% malted barley",
@@ -740,7 +740,7 @@ const MENU = {
         },
         {
           "name": "Woodinville Port Finished Bourbon",
-          "maker": "Woodinville Whiskey Company — Woodinville, WA",
+          "maker": "Woodinville Whiskey Company (Moët Hennessy) — Woodinville, WA",
           "proof": "90 Proof",
           "age": "5 Years (plus 6 months port finish)",
           "details": "72% corn, 22% rye, 6% malted barley",
@@ -778,7 +778,7 @@ const MENU = {
         },
         {
           "name": "Colonel E.H. Taylor Straight Rye",
-          "maker": "Buffalo Trace Distillery — Frankfort, KY",
+          "maker": "Buffalo Trace Distillery (Sazerac) — Frankfort, KY",
           "proof": "100 Proof",
           "age": "NAS (bottled in bond, 4 year minimum)",
           "details": "Rye and malted barley (no corn)",
@@ -786,7 +786,7 @@ const MENU = {
         },
         {
           "name": "High West A Midwinter Night's Dram Act 10 Scene 1 Straight Rye Whiskey",
-          "maker": "High West Distillery — Park City, UT (blend of MGP-sourced rye from IN and High West's own distillate)",
+          "maker": "High West Distillery (Constellation Brands) — Park City, UT (blend of MGP-sourced rye from IN and High West's own distillate)",
           "proof": "98.6 Proof",
           "age": "NAS",
           "details": "Blend of 95% rye, 5% malted barley (MGP) and 80% rye, 20% malted rye (High West)",
@@ -794,7 +794,7 @@ const MENU = {
         },
         {
           "name": "High West A Midwinter Night's Dram Act 11 Scene 2 Straight Rye Whiskey",
-          "maker": "High West Distillery — Park City, UT (blend of MGP-sourced rye from IN and High West's own distillate)",
+          "maker": "High West Distillery (Constellation Brands) — Park City, UT (blend of MGP-sourced rye from IN and High West's own distillate)",
           "proof": "98.6 Proof",
           "age": "NAS",
           "details": "Blend of 95% rye, 5% malted barley (MGP) and 80% rye, 20% malted rye (High West)",
@@ -818,7 +818,7 @@ const MENU = {
         },
         {
           "name": "Noble Oak Double Oak Rye",
-          "maker": "Noble Oak Distillery — Newtown, OH (distilled in Indiana)",
+          "maker": "Noble Oak Distillery (A21 Wine & Spirits) — Newtown, OH (distilled in Indiana)",
           "proof": "96 Proof",
           "age": "NAS",
           "details": "95% rye, 5% malted barley",
@@ -842,7 +842,7 @@ const MENU = {
         },
         {
           "name": "Penelope Straight Rye Whiskey",
-          "maker": "Penelope Bourbon (owned by MGP/Sempreon) — sourced in Indiana",
+          "maker": "Penelope Bourbon (Sempreon) — sourced in Indiana",
           "proof": "92 Proof",
           "age": "NAS",
           "details": "93% rye, 7% malted barley",
@@ -850,7 +850,7 @@ const MENU = {
         },
         {
           "name": "Rossville Union Rye Single Barrel Btb",
-          "maker": "Ross & Squibb Distillery (Luxco/MGP) — Lawrenceburg, IN",
+          "maker": "Ross & Squibb Distillery (Sempreon) — Lawrenceburg, IN",
           "proof": "100 Proof",
           "age": "6 Years",
           "details": "51% rye, 49% malted barley",
@@ -867,7 +867,7 @@ const MENU = {
         },
         {
           "name": "Sazerac Rye",
-          "maker": "Buffalo Trace Distillery — Frankfort, KY",
+          "maker": "Buffalo Trace Distillery (Sazerac) — Frankfort, KY",
           "proof": "90 Proof",
           "age": "NAS (formerly marketed as 6 years)",
           "details": "51% rye, 39% corn, 10% malted barley",
@@ -881,7 +881,7 @@ const MENU = {
       "drinks": [
         {
           "name": "Balcones Baby Blue Corn Whisky",
-          "maker": "Balcones Distilling — Waco, TX",
+          "maker": "Balcones Distilling (Diageo) — Waco, TX",
           "proof": "92 Proof",
           "age": "NAS",
           "details": "100% roasted blue corn",
@@ -937,7 +937,7 @@ const MENU = {
         },
         {
           "name": "Penelope Cigar Sessions Chapter 1 American Whiskey",
-          "maker": "Penelope Bourbon (owned by MGP/Sempreon) — MGP-sourced (Lawrenceburg, IN)",
+          "maker": "Penelope Bourbon (Sempreon) — MGP-sourced (Lawrenceburg, IN)",
           "proof": "101 Proof",
           "age": "6 Years",
           "details": "72% corn, 15% rye, 13% malt (whole blend)",
@@ -991,7 +991,7 @@ const MENU = {
         },
         {
           "name": "Lalo Blanco Tequila 2023",
-          "maker": "Lalo Tequila (Eduardo González) — Jalisco Highlands, MX",
+          "maker": "Lalo Tequila (Fifth Generation) — Jalisco Highlands, MX",
           "proof": "80 Proof",
           "age": "Unaged (blanco)",
           "details": "100% blue Weber agave",
@@ -1069,7 +1069,7 @@ const MENU = {
         },
         {
           "name": "Empress 1908 Indigo Gin",
-          "maker": "Empress Gin — Victoria, BC",
+          "maker": "Empress Gin (Milestone Brands) — Victoria, BC",
           "proof": "85 Proof",
           "age": "",
           "details": "Juniper and botanicals, butterfly pea flower (natural indigo color)",
@@ -1123,7 +1123,7 @@ const MENU = {
         },
         {
           "name": "Svedka Vodka",
-          "maker": "Sazerac Company (Svedka brand) — Metairie, LA",
+          "maker": "Sazerac Company (Svedka brand)",
           "proof": "80 Proof",
           "age": "",
           "details": "Winter wheat base, column distilled five times",
@@ -1225,7 +1225,7 @@ const MENU = {
         },
         {
           "name": "Jeppson's Malört",
-          "maker": "Jeppson's Malört — Chicago, IL",
+          "maker": "Jeppson's Malört (CH Distillery) — Chicago, IL",
           "proof": "70 Proof",
           "age": "",
           "details": "Wormwood-flavored neutral grain spirit",
@@ -1281,7 +1281,7 @@ const MENU = {
         },
         {
           "name": "RumChata Horchata con Ron Cream Liqueur",
-          "maker": "RumChata — Wisconsin",
+          "maker": "RumChata (E. & J. Gallo) — Wisconsin",
           "proof": "27.5 Proof",
           "age": "",
           "details": "Caribbean rum and dairy cream with cinnamon and vanilla",
@@ -1297,7 +1297,7 @@ const MENU = {
         },
         {
           "name": "St. Germain",
-          "maker": "St-Germain — France",
+          "maker": "St-Germain (Bacardi) — France",
           "proof": "40 Proof",
           "age": "",
           "details": "Elderflower liqueur, grape-spirit base",
@@ -1365,7 +1365,7 @@ const MENU = {
         },
         {
           "name": "Captain Morgan Coconut Rum",
-          "maker": "Captain Morgan (Diageo) — Puerto Rico",
+          "maker": "Captain Morgan (Diageo) — St. Croix, U.S. Virgin Islands",
           "proof": "70 Proof",
           "age": "",
           "details": "Cane molasses rum, natural coconut flavor",
