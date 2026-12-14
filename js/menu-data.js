@@ -126,7 +126,7 @@ const MENU = {
           "maker": "Buffalo Trace Distillery (Sazerac) — Frankfort, KY",
           "proof": "90 Proof",
           "age": "NAS",
-          "details": "Mash Bill #1 (low rye)",
+          "details": "Mash Bill #1 (low rye) — Sazerac Barrel Select Member Selection",
           "notes": "A single barrel pick of Buffalo Trace chosen by a retailer or group, so each barrel tastes a little different. Nose of vanilla, mint and molasses. Palate of brown sugar, spice, oak, toffee and dark fruit. Finish is long and smooth. Some barrels lean toward caramel, others toward oak."
         },
         {
@@ -161,7 +161,7 @@ const MENU = {
           "age": "6 Years",
           "details": "70% corn, 21% rye, 9% malted barley",
           "notes": "A Kentucky straight bourbon from the revived 1856 Chicken Cock brand, aged 6 years in new charred oak (Kelvin char #3) and bottled in single barrel Reserve Cask releases. Nose of sweet corn, toasted caramel and oak spice. Palate is vanilla and baking spice with peppery rye heat. Finish is long, with charred oak and a touch of molasses.",
-          "provenance": "Reserve Cask single barrel"
+          "provenance": "Reserve Cask single barrel — Wisco Bourbon Club Selection"
         },
         {
           "name": "Colonel E.H. Taylor Barrel Proof",
@@ -248,7 +248,7 @@ const MENU = {
           "maker": "Buffalo Trace Distillery (Sazerac) — Frankfort, KY",
           "proof": "90 Proof",
           "age": "10 Years",
-          "details": "Mash Bill #1 (low rye)",
+          "details": "Mash Bill #1 (low rye) — Sazerac Barrel Select Member Bottle",
           "notes": "A single barrel of Eagle Rare 10, picked by a store or group, bottled at 90 proof. Expect the house profile of honey, vanilla, toffee and orange peel on the nose, caramel, light oak and baking spice on the palate, and a medium, oaky finish. Each picked barrel runs a little differently."
         },
         {
@@ -615,7 +615,7 @@ const MENU = {
           "age": "NAS (about 8 years)",
           "details": "Mash Bill #1 (low rye)",
           "notes": "Barrel proof, unfiltered release of the Stagg line (formerly Stagg Jr.). Nose of brown sugar, leather and browned butter. Palate is sweet and rich with chocolate, brown sugar and rye spice, and drinks smoother than the proof suggests. Finish is long with cherry, clove and a little smoke.",
-          "provenance": "Batch 22A"
+          "provenance": "Batch 22A — Signed by Stagg Master Blender"
         },
         {
           "name": "Steeple Ridge Bourbon Single Barrel",
@@ -663,7 +663,7 @@ const MENU = {
           "maker": "Vikre Distillery — Duluth, MN",
           "proof": "92 Proof",
           "age": "",
-          "details": "",
+          "details": "Duluth Distillery with Hunter and Victoria",
           "notes": ""
         },
         {
@@ -982,19 +982,11 @@ const MENU = {
           "notes": "A coconut-flavored tequila, 35% ABV, built on 100% agave tequila infused with coconut water. Nose of toasted coconut, coconut cake and pineapple with a touch of vanilla. Palate is coconut cream and almond sweetness with light spice. Finish is long with a peppery edge."
         },
         {
-          "name": "Gran Centenario Tequila Plata",
-          "maker": "Becle (Casa Cuervo) — Tequila, JAL",
-          "proof": "80 Proof",
-          "age": "",
-          "details": "100% blue Weber agave",
-          "notes": "A 100 percent agave blanco from the Cuervo family that is rested very briefly in oak. Savory nose of olive, jalapeño and brine, along with citrus, pear and yellow peach. Palate is fruity, with mango, grapefruit peel and vanilla. Finish is peppery and a bit hot."
-        },
-        {
           "name": "Lalo Blanco Tequila 2023",
           "maker": "Lalo Tequila (Fifth Generation) — Jalisco Highlands, MX",
           "proof": "80 Proof",
           "age": "Unaged (blanco)",
-          "details": "100% blue Weber agave",
+          "details": "100% blue Weber agave — Gift From Rachel at CCMO",
           "notes": "Blanco made by Eduardo 'Lalo' González, grandson of Don Julio González, from highland agave fermented with Champagne yeast. Nose of lemon juice, white pepper and a little cinnamon, with muted herbal agave. Palate is gentle and creamy with milk chocolate, rosemary, white pepper and nutmeg, and an earthy edge. Finish is crisp and peppery with a mineral note."
         },
         {
@@ -1002,7 +994,7 @@ const MENU = {
           "maker": "Maestro Dobel (Becle / Casa Cuervo) — Jalisco, MX",
           "proof": "80 Proof",
           "age": "Blanco (unaged)",
-          "details": "100% blue agave; pechuga-style: Dobel Silver redistilled with fruits, spices and turkey breast aromatics",
+          "details": "100% blue agave; pechuga-style: Dobel Silver redistilled with fruits, spices and turkey breast aromatics — First Trip to Mexico 2024",
           "notes": "A pechuga-style blanco: Maestro Dobel Silver, double distilled in copper pot stills, gets a third distillation with macerated fruit and spices, and turkey breast is used to aromatically infuse the vapor. Nose of macerated fruit with spice. Palate is agave balanced with apple, anise, cinnamon and tejocote. Finish is smooth and satisfying with a savory edge."
         },
         {
@@ -1058,14 +1050,6 @@ const MENU = {
           "age": "",
           "details": "Rye-based spirit (63% rye, 17% yellow corn, 20% malted barley), redistilled with botanicals",
           "notes": "A seasonal autumn gin built on Castle & Key's rye base, with juniper, coriander, angelica, star anise, cedar leaf, sumac, fennel and bay leaf. Nose and palate lead with star anise and black licorice, then light citrus from sumac and coriander and some juniper pine. Gentle sweetness and a peppery bite. Finish is long, with sweet licorice and pepper fading slowly."
-        },
-        {
-          "name": "Citadelle Gin",
-          "maker": "Maison Ferrand (Château de Bonbonnet, near Cognac) — France",
-          "proof": "88 Proof",
-          "age": "",
-          "details": "19 botanicals, including juniper, coriander, cubeb, cardamom, cumin, nutmeg and cinnamon",
-          "notes": "A French gin from the cognac house Maison Ferrand, made at Château de Bonbonnet using the 1771 Dunkirk recipe. Nose of delicate flowers such as jasmine and honeysuckle, moving to anise, grains of paradise and cinnamon. Palate leads with juniper and a rounded, spring flower character. Finish is smooth and refined."
         },
         {
           "name": "Empress 1908 Indigo Gin",
@@ -1328,7 +1312,7 @@ const MENU = {
           "maker": "Bacardi (Casa Bacardi) — Cataño, Puerto Rico",
           "proof": "80 Proof",
           "age": "",
-          "details": "Sugarcane molasses",
+          "details": "Sugarcane molasses — Hunter/Brad 16th Birthday Trip",
           "notes": "A premium aged rum blended from Bacardi's oldest reserve stocks, made to be sipped. Nose of brown sugar, vanilla, toasted oak and fruit leather with a little almond. Palate is caramelized vanilla, dried fruit, roasted almond and cinnamon with a silky texture. Finish is long and smooth with soft oak, raisin and butterscotch."
         },
         {
@@ -1620,7 +1604,7 @@ const MENU = {
         },
         {
           "name": "Bramble",
-          "maker": "Built on Citadelle Gin",
+          "maker": "Built on Highclere Castle London Dry Gin",
           "proof": "",
           "age": "",
           "details": "",
@@ -1697,6 +1681,28 @@ const MENU = {
         }
       ],
       "id": "house-drinks"
+    },
+    {
+      "name": "Pours We Remember",
+      "drinks": [
+        {
+          "name": "Citadelle Gin",
+          "maker": "Maison Ferrand (Château de Bonbonnet, near Cognac) — France",
+          "proof": "88 Proof",
+          "age": "",
+          "details": "19 botanicals, including juniper, coriander, cubeb, cardamom, cumin, nutmeg and cinnamon",
+          "notes": "A French gin from the cognac house Maison Ferrand, made at Château de Bonbonnet using the 1771 Dunkirk recipe. Nose of delicate flowers such as jasmine and honeysuckle, moving to anise, grains of paradise and cinnamon. Palate leads with juniper and a rounded, spring flower character. Finish is smooth and refined."
+        },
+        {
+          "name": "Gran Centenario Tequila Plata",
+          "maker": "Becle (Casa Cuervo) — Tequila, JAL",
+          "proof": "80 Proof",
+          "age": "",
+          "details": "100% blue Weber agave",
+          "notes": "A 100 percent agave blanco from the Cuervo family that is rested very briefly in oak. Savory nose of olive, jalapeño and brine, along with citrus, pear and yellow peach. Palate is fruity, with mango, grapefruit peel and vanilla. Finish is peppery and a bit hot."
+        }
+      ],
+      "id": "pours-we-remember"
     }
   ]
 };
