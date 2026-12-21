@@ -990,14 +990,6 @@ const MENU = {
           "notes": "Blanco made by Eduardo 'Lalo' González, grandson of Don Julio González, from highland agave fermented with Champagne yeast. Nose of lemon juice, white pepper and a little cinnamon, with muted herbal agave. Palate is gentle and creamy with milk chocolate, rosemary, white pepper and nutmeg, and an earthy edge. Finish is crisp and peppery with a mineral note."
         },
         {
-          "name": "Maestro Dobel Pavito Tequila Blanco",
-          "maker": "Maestro Dobel (Becle / Casa Cuervo) — Jalisco, MX",
-          "proof": "80 Proof",
-          "age": "Blanco (unaged)",
-          "details": "100% blue agave; pechuga-style: Dobel Silver redistilled with fruits, spices and turkey breast aromatics — First Trip to Mexico 2024",
-          "notes": "A pechuga-style blanco: Maestro Dobel Silver, double distilled in copper pot stills, gets a third distillation with macerated fruit and spices, and turkey breast is used to aromatically infuse the vapor. Nose of macerated fruit with spice. Palate is agave balanced with apple, anise, cinnamon and tejocote. Finish is smooth and satisfying with a savory edge."
-        },
-        {
           "name": "Rejon Tequila Blanco",
           "maker": "Rejón Tequila — Amatitán, Jalisco, MX",
           "proof": "88 Proof",
@@ -1700,6 +1692,14 @@ const MENU = {
           "age": "",
           "details": "100% blue Weber agave",
           "notes": "A 100 percent agave blanco from the Cuervo family that is rested very briefly in oak. Savory nose of olive, jalapeño and brine, along with citrus, pear and yellow peach. Palate is fruity, with mango, grapefruit peel and vanilla. Finish is peppery and a bit hot."
+        },
+        {
+          "name": "Maestro Dobel Pavito Tequila Blanco",
+          "maker": "Maestro Dobel (Becle / Casa Cuervo) — Jalisco, MX",
+          "proof": "80 Proof",
+          "age": "Blanco (unaged)",
+          "details": "100% blue agave; pechuga-style: Dobel Silver redistilled with fruits, spices and turkey breast aromatics — First Trip to Mexico 2024",
+          "notes": "A pechuga-style blanco: Maestro Dobel Silver, double distilled in copper pot stills, gets a third distillation with macerated fruit and spices, and turkey breast is used to aromatically infuse the vapor. Nose of macerated fruit with spice. Palate is agave balanced with apple, anise, cinnamon and tejocote. Finish is smooth and satisfying with a savory edge."
         }
       ],
       "id": "pours-we-remember"
